@@ -131,11 +131,12 @@ python bpmn/generate_diagrams.py
 python bpmn/generate_bpmn.py
 
 # PDF du dossier (Edge headless)
+$url = ([System.Uri]::new((Resolve-Path index.html))).AbsoluteUri
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
   --headless=new --disable-gpu --no-pdf-header-footer `
-  --print-to-pdf="portfolio_amoa_novatel.pdf" `
+  --print-to-pdf="$PWD\portfolio_amoa_novatel.pdf" `
   --virtual-time-budget=8000 `
-  (Resolve-Path index.html).Path
+  $url
 ```
 
 Les captures des maquettes se régénèrent avec Edge headless en ouvrant chaque page de `wireframes/` et en utilisant `--screenshot`.
