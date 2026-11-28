@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — File d'attente agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">NovaTel</div>
+          <div class="brand-sub">Service client</div>
+        </div>
+      </div>
+      <div class="nav-label">Pilotage</div>
+      <a class="nav-item" href="04_dashboard.html"><span class="nav-icon">▦</span> Tableau de bord</a>
+      <a class="nav-item active" href="01_file_attente.html"><span class="nav-icon">☰</span> Réclamations</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◷</span> Mes tickets</a>
+      <div class="nav-label">Support</div>
+      <a class="nav-item" href="#"><span class="nav-icon">▤</span> Base de connaissances</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◔</span> Reporting</a>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙</span> Administration</a>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name">S. Amrani</div>
+            <div class="user-role">Agent · Équipe Facturation</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Réclamations / <strong>File d'attente</strong></div>
+        <div class="topbar-search">
+          <span>⌕</span>
+          <input type="text" placeholder="Rechercher un ticket, un client, un contrat…">
+        </div>
+        <button class="icon-btn" title="Notifications">♟<span class="dot"></span></button>
+        <div class="topbar-user">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name" style="color:var(--ink)">S. Amrani</div>
+            <div class="user-role">Agent</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">File d'attente</h1>
+            <p class="page-sub">128 tickets ouverts · vue temps réel · mise à jour à 10:42</p>
+          </div>
+          <div class="actions">
+            <button class="btn">⇩ Exporter</button>
+            <button class="btn btn-primary">＋ Nouvelle réclamation</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:16px">
+          <div class="card kpi">
+            <div class="kpi-label">En attente</div>
+            <div class="kpi-value">42</div>
+            <div class="kpi-delta neutral">dont 8 non assignés</div>
+            <div class="kpi-bar"><span style="width:33%"></span></div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">En cours</div>
+            <div class="kpi-value">61</div>
+            <div class="kpi-delta neutral">AHT 9 min 12</div>
+            <div class="kpi-bar"><span style="width:48%"></span></div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">SLA à risque</div>
+            <div class="kpi-value" style="color:var(--red)">14</div>
+            <div class="kpi-delta down">▲ 3 vs hier</div>
+            <div class="kpi-bar warn"><span style="width:78%"></span></div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Respect SLA</div>
+            <div class="kpi-value">86<small>%</small></div>
+            <div class="kpi-delta up">▲ 9 pts vs N-1</div>
+            <div class="kpi-bar"><span style="width:86%"></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filters">
+            <div class="field">
+              <label>Canal</label>
+              <select class="select">
+                <option>Tous les canaux</option>
+                <option>Téléphone</option>
+                <option>Email</option>
+                <option>Agence</option>
+                <option>Réseaux sociaux</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Catégorie</label>
+              <select class="select">
+                <option>Toutes</option>
+                <option>Réseau</option>
+                <option>Facturation</option>
+                <option>Équipement</option>
+                <option>Service client</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Priorité</label>
+              <select class="select">
+                <option>Toutes</option>
+                <option>P1 — Critique</option>
+                <option>P2 — Moyenne</option>
+                <option>P3 — Faible</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Équipe</label>
+              <select class="select">
+                <option>Toutes</option>
+                <option>Facturation</option>
+                <option>Réseau</option>
+                <option>Équipement</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1; min-width:190px">
+              <label>Recherche</label>
+              <input class="input" type="text" placeholder="Réf., client, contrat…" style="width:100%">
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-sm">Réinitialiser</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th style="width:34px"><input type="checkbox" aria-label="Tout sélectionner"></th>
+                  <th>Réf.</th>
+                  <th>Client</th>
+                  <th>Motif</th>
+                  <th>Canal</th>
+                  <th>Priorité</th>
+                  <th>SLA restant</th>
+                  <th>Statut</th>
+                  <th>Assigné à</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected">
+                  <td><input type="checkbox" checked aria-label="Sélectionner R-1042"></td>
+                  <td class="ref">R-1042</td>
+                  <td><span class="strong">K. Idrissi</span><br><span class="muted small">FT-8821 · Premium</span></td>
+                  <td>Facture double — nov. 2026</td>
+                  <td>Téléphone</td>
+                  <td><span class="badge badge-p1">P1</span></td>
+                  <td><span class="badge badge-sla">02:14</span></td>
+                  <td><span class="badge badge-live">En cours</span></td>
+                  <td>S. Amrani</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1041"></td>
+                  <td class="ref">R-1041</td>
+                  <td><span class="strong">A. Benali</span><br><span class="muted small">FT-7742 · Standard</span></td>
+                  <td>Réseau instable — quartier Maârif</td>
+                  <td>Email</td>
+                  <td><span class="badge badge-p2">P2</span></td>
+                  <td><span class="badge badge-sla warn">11:40</span></td>
+                  <td><span class="badge badge-neutral">Nouveau</span></td>
+                  <td class="muted">Non assigné</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1040"></td>
+                  <td class="ref">R-1040</td>
+                  <td><span class="strong">S. El Fassi</span><br><span class="muted small">FT-6610 · Standard</span></td>
+                  <td>Box défectueuse — 3e échange</td>
+                  <td>Agence</td>
+                  <td><span class="badge badge-p3">P3</span></td>
+                  <td><span class="badge badge-sla ok">1j 04:12</span></td>
+                  <td><span class="badge badge-neutral">En attente client</span></td>
+                  <td>M. Alaoui</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1039"></td>
+                  <td class="ref">R-1039</td>
+                  <td><span class="strong">Y. Chraibi</span><br><span class="muted small">FT-9014 · Premium</span></td>
+                  <td>Facture non reçue — octobre</td>
+                  <td>Réseaux sociaux</td>
+                  <td><span class="badge badge-p2">P2</span></td>
+                  <td><span class="badge badge-sla warn">08:05</span></td>
+                  <td><span class="badge badge-live">En cours</span></td>
+                  <td>H. Tazi</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1038"></td>
+                  <td class="ref">R-1038</td>
+                  <td><span class="strong">N. Berrada</span><br><span class="muted small">FT-5520 · Standard</span></td>
+                  <td>Double prélèvement bancaire</td>
+                  <td>Email</td>
+                  <td><span class="badge badge-p1">P1</span></td>
+                  <td><span class="badge badge-sla">00:48</span></td>
+                  <td><span class="badge badge-live">En cours</span></td>
+                  <td>S. Amrani</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1037"></td>
+                  <td class="ref">R-1037</td>
+                  <td><span class="strong">R. Amrani</span><br><span class="muted small">FT-3321 · Standard</span></td>
+                  <td>Débit Internet très lent</td>
+                  <td>Téléphone</td>
+                  <td><span class="badge badge-p2">P2</span></td>
+                  <td><span class="badge badge-sla ok">1j 12:20</span></td>
+                  <td><span class="badge badge-neutral">Nouveau</span></td>
+                  <td class="muted">Non assigné</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1036"></td>
+                  <td class="ref">R-1036</td>
+                  <td><span class="strong">L. Moutawakil</span><br><span class="muted small">FT-8890 · Premium</span></td>
+                  <td>Changement d'offre non appliqué</td>
+                  <td>Agence</td>
+                  <td><span class="badge badge-p3">P3</span></td>
+                  <td><span class="badge badge-sla ok">2j 03:10</span></td>
+                  <td><span class="badge badge-neutral">En attente client</span></td>
+                  <td>M. Alaoui</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1035"></td>
+                  <td class="ref">R-1035</td>
+                  <td><span class="strong">F. Zahraoui</span><br><span class="muted small">FT-4402 · Standard</span></td>
+                  <td>Remboursement non reçu</td>
+                  <td>Email</td>
+                  <td><span class="badge badge-p2">P2</span></td>
+                  <td><span class="badge badge-sla warn">05:30</span></td>
+                  <td><span class="badge badge-live">En cours</span></td>
+                  <td>H. Tazi</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1034"></td>
+                  <td class="ref">R-1034</td>
+                  <td><span class="strong">O. Benjelloun</span><br><span class="muted small">FT-2210 · Standard</span></td>
+                  <td>Problème de roaming</td>
+                  <td>Réseaux sociaux</td>
+                  <td><span class="badge badge-p3">P3</span></td>
+                  <td><span class="badge badge-sla ok">3j 01:00</span></td>
+                  <td><span class="badge badge-neutral">Nouveau</span></td>
+                  <td class="muted">Non assigné</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Sélectionner R-1033"></td>
+                  <td class="ref">R-1033</td>
+                  <td><span class="strong">I. Sabri</span><br><span class="muted small">FT-7788 · Premium</span></td>
+                  <td>Facture double — oct. 2026</td>
+                  <td>Téléphone</td>
+                  <td><span class="badge badge-p1">P1</span></td>
+                  <td><span class="badge badge-sla">01:22</span></td>
+                  <td><span class="badge badge-live">En cours</span></td>
+                  <td>S. Amrani</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span>1–10 sur 128 tickets · 1 sélectionné</span>
+            <div class="pager">
+              <span>‹</span><span class="active">1</span><span>2</span><span>3</span><span>…</span><span>13</span><span>›</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px">
+          <button class="btn" onclick="showToast('Ticket R-1042 ouvert')">Ouvrir le ticket</button>
+          <button class="btn btn-cyan" onclick="showToast('Ticket R-1042 assigné à S. Amrani')">Prendre le ticket</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://novatel.example/bpmn">
+  <bpmn:process id="Process_AsIs" name="AS-IS — Réclamations NovaTel" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Client" name="Client">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Deposer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Agent" name="Agent">
+        <bpmn:flowNodeRef>Task_Identifier</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Chercher</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Creer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Transferer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Backoffice" name="Back-office">
+        <bpmn:flowNodeRef>Task_Investiguer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Repondre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Cloturer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Reporting" name="Reporting">
+        <bpmn:flowNodeRef>Task_Extraire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Consolider</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Début">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Deposer" name="Déposer la réclamation">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Identifier" name="Identifier le client">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Chercher" name="Chercher dans les outils">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Creer" name="Créer un ticket (parfois)">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Transferer" name="Transférer au back-office">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Investiguer" name="Investiguer">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Repondre" name="Répondre au client (parfois)">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Cloturer" name="Clôturer (parfois)">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Extraire" name="Extraire les données">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Consolider" name="Consolider sous Excel">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_1" name="Réclamation traitée ou perdue">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_Deposer" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Deposer" targetRef="Task_Identifier" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Identifier" targetRef="Task_Chercher" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Chercher" targetRef="Task_Creer" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Creer" targetRef="Task_Transferer" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Transferer" targetRef="Task_Investiguer" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_Investiguer" targetRef="Task_Repondre" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_Repondre" targetRef="Task_Cloturer" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_Cloturer" targetRef="Task_Extraire" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_Extraire" targetRef="Task_Consolider" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_Consolider" targetRef="EndEvent_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_AsIs">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="80" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Deposer_di" bpmnElement="Task_Deposer">
+        <dc:Bounds x="260" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Identifier_di" bpmnElement="Task_Identifier">
+        <dc:Bounds x="440" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Chercher_di" bpmnElement="Task_Chercher">
+        <dc:Bounds x="620" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Creer_di" bpmnElement="Task_Creer">
+        <dc:Bounds x="800" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Transferer_di" bpmnElement="Task_Transferer">
+        <dc:Bounds x="980" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Investiguer_di" bpmnElement="Task_Investiguer">
+        <dc:Bounds x="1160" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Repondre_di" bpmnElement="Task_Repondre">
+        <dc:Bounds x="1340" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Cloturer_di" bpmnElement="Task_Cloturer">
+        <dc:Bounds x="1520" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Extraire_di" bpmnElement="Task_Extraire">
+        <dc:Bounds x="1700" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Consolider_di" bpmnElement="Task_Consolider">
+        <dc:Bounds x="1880" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="2060" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="116" y="190.0" />
+        <di:waypoint x="260" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="390" y="190.0" />
+        <di:waypoint x="440" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="570" y="190.0" />
+        <di:waypoint x="620" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="750" y="190.0" />
+        <di:waypoint x="800" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="930" y="190.0" />
+        <di:waypoint x="980" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1110" y="190.0" />
+        <di:waypoint x="1160" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1290" y="190.0" />
+        <di:waypoint x="1340" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1470" y="190.0" />
+        <di:waypoint x="1520" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1650" y="190.0" />
+        <di:waypoint x="1700" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1830" y="190.0" />
+        <di:waypoint x="1880" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="2010" y="190.0" />
+        <di:waypoint x="2060" y="190.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

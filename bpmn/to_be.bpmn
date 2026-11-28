@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://novatel.example/bpmn">
+  <bpmn:process id="Process_ToBe" name="TO-BE — Réclamations NovaTel" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Client" name="Client">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Reclamation</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Agent" name="Agent">
+        <bpmn:flowNodeRef>Task_Qualifier</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Traiter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Cloturer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Systeme" name="Système">
+        <bpmn:flowNodeRef>Task_Ticket</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Superviseur" name="Back-office / Superviseur">
+        <bpmn:flowNodeRef>Task_CSAT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Début">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_Reclamation" name="Réclamation 4 canaux">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ticket" name="Ticket unique">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Qualifier" name="Qualifier">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Traiter" name="Traiter avec la base de connaissances">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Cloturer" name="Clôturer">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_CSAT" name="CSAT / Dashboard">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_1" name="Réclamation résolue">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_Reclamation" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Reclamation" targetRef="Task_Ticket" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Ticket" targetRef="Task_Qualifier" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Qualifier" targetRef="Task_Traiter" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_Traiter" targetRef="Task_Cloturer" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Cloturer" targetRef="Task_CSAT" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_CSAT" targetRef="EndEvent_1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_ToBe">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="80" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Reclamation_di" bpmnElement="Task_Reclamation">
+        <dc:Bounds x="260" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ticket_di" bpmnElement="Task_Ticket">
+        <dc:Bounds x="440" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Qualifier_di" bpmnElement="Task_Qualifier">
+        <dc:Bounds x="620" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Traiter_di" bpmnElement="Task_Traiter">
+        <dc:Bounds x="800" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Cloturer_di" bpmnElement="Task_Cloturer">
+        <dc:Bounds x="980" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CSAT_di" bpmnElement="Task_CSAT">
+        <dc:Bounds x="1160" y="160" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="1340" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="116" y="190.0" />
+        <di:waypoint x="260" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="390" y="190.0" />
+        <di:waypoint x="440" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="570" y="190.0" />
+        <di:waypoint x="620" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="750" y="190.0" />
+        <di:waypoint x="800" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="930" y="190.0" />
+        <di:waypoint x="980" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1110" y="190.0" />
+        <di:waypoint x="1160" y="190.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1290" y="190.0" />
+        <di:waypoint x="1340" y="190.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

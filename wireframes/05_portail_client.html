@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Portail client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="portal-bg">
+    <div class="phone">
+      <div class="phone-notch"><span></span></div>
+      <div class="phone-top">
+        <div class="phone-brand">NovaTel</div>
+        <div class="lang">FR | AR</div>
+      </div>
+      <div class="phone-body">
+        <div class="portal-hero">
+          <div class="eyebrow">Suivi de réclamation</div>
+          <h2>R-1042</h2>
+          <p>Facture double — novembre 2026</p>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:12px">
+            <span class="badge badge-live" style="background:rgba(255,255,255,.14); color:#c9f5e9">En cours</span>
+            <span style="font-size:10.5px; color:#cfe6f7">Délai estimé : 48 h</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-step done">
+            <div class="progress-dot">✓</div>
+            <span>Reçue</span>
+          </div>
+          <div class="progress-step current">
+            <div class="progress-dot">2</div>
+            <span>En cours</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot">3</div>
+            <span>Résolue</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot">4</div>
+            <span>Clôturée</span>
+          </div>
+        </div>
+
+        <div class="portal-card" style="margin-top:16px">
+          <h3>Détails de la réclamation</h3>
+          <div class="portal-row"><span>Motif</span><span>Facture double</span></div>
+          <div class="portal-row"><span>Déposée le</span><span>28/11/2026 · 10:02</span></div>
+          <div class="portal-row"><span>Canal</span><span>Téléphone</span></div>
+          <div class="portal-row"><span>Référence</span><span>R-1042</span></div>
+          <div class="portal-row"><span>Montant concerné</span><span>249 DH</span></div>
+        </div>
+
+        <div class="portal-card">
+          <h3>Dernière mise à jour</h3>
+          <p style="margin:0 0 8px; font-size:11.5px; color:#33415c">Votre dossier a été pris en charge par l'équipe Facturation. Le remboursement est en cours de validation.</p>
+          <div class="portal-row"><span>Prochaine étape</span><span>Confirmation par SMS</span></div>
+          <div class="portal-row"><span>Échéance</span><span>30/11/2026</span></div>
+        </div>
+
+        <div class="portal-actions">
+          <button class="portal-btn primary" onclick="showToast('Détails complets ouverts')">Voir les détails</button>
+          <button class="portal-btn" onclick="showToast('Ajout de pièce joint')">Ajouter une pièce</button>
+        </div>
+        <button class="portal-btn" style="width:100%; margin-bottom:12px" onclick="showToast('Mise en relation avec un agent')">Contacter un agent</button>
+
+        <div class="portal-card">
+          <h3>Votre avis compte</h3>
+          <p style="margin:0; font-size:11px; color:var(--muted)">Comment évaluez-vous la prise en charge de votre réclamation ?</p>
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <button class="portal-btn primary" style="width:100%" onclick="showToast('Merci pour votre retour !')">Envoyer mon avis</button>
+        </div>
+
+        <div class="portal-card">
+          <h3>Réouverture</h3>
+          <p style="margin:0 0 8px; font-size:11px; color:var(--muted)">Un problème persiste ? Vous pouvez rouvrir ce ticket pendant 7 jours après sa clôture.</p>
+          <button class="portal-btn" style="width:100%" onclick="showToast('Réouverture disponible après clôture')">Rouvrir ma réclamation</button>
+        </div>
+
+        <div class="portal-note">NovaTel · Données traitées conformément à la loi 09-08<br>Cas d'étude académique — contexte fictif</div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

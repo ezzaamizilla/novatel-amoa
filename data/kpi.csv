@@ -1,0 +1,9 @@
+kpi,definition,formula,baseline,target,horizon,owner,frequency
+AHT,Temps moyen de traitement,Temps total de traitement / nombre de tickets trait?s,12 min,? 9 min 36,J+90,Superviseur,Quotidien
+FCR,R?solution au premier contact,Tickets r?solus au 1er contact / total des tickets,67 %,? 77 %,J+90,Superviseur,Hebdomadaire
+Recontact,Taux de recontact ? 7 jours,Clients qui recontactent sous 7 jours / total des clients trait?s,35 %,"? 24,5 %",J+90,Direction client,Hebdomadaire
+SLA,Respect des d?lais,Tickets clos dans le SLA / total des tickets clos,62 %,? 90 %,J+90,Direction client,Temps r?el
+Backlog,Stock de tickets ouverts,Nombre de tickets ouverts en fin de journ?e,"1,5 jour de production",? 1 jour,J+90,Superviseur,Quotidien
+CSAT,Satisfaction client,Moyenne des notes post-r?solution (1-5),"3,1 / 5","? 4,0 / 5",J+90,Direction client,Quotidien
+R?currence,Causes racines,Pareto des cat?gories et motifs sur la p?riode,0,Top 10 document?,J+60,Qualit?,Mensuel
+Adoption,Utilisation de l'outil,Agents actifs / agents cibl?s,?,? 95 %,J+90,AMOA,Hebdomadaire

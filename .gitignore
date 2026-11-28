@@ -1,0 +1,25 @@
+# Prévisualisations PDF (regénérables)
+screenshots/pdf/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Système
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# LaTeX (le cas échéant)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

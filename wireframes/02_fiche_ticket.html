@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Fiche ticket R-1042</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">NovaTel</div>
+          <div class="brand-sub">Service client</div>
+        </div>
+      </div>
+      <div class="nav-label">Pilotage</div>
+      <a class="nav-item" href="04_dashboard.html"><span class="nav-icon">▦</span> Tableau de bord</a>
+      <a class="nav-item active" href="01_file_attente.html"><span class="nav-icon">☰</span> Réclamations</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◷</span> Mes tickets</a>
+      <div class="nav-label">Support</div>
+      <a class="nav-item" href="#"><span class="nav-icon">▤</span> Base de connaissances</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◔</span> Reporting</a>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙</span> Administration</a>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name">S. Amrani</div>
+            <div class="user-role">Agent · Équipe Facturation</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Réclamations / <a href="01_file_attente.html">File d'attente</a> / <strong>R-1042</strong></div>
+        <div class="topbar-search">
+          <span>⌕</span>
+          <input type="text" placeholder="Rechercher un ticket, un client, un contrat…">
+        </div>
+        <button class="icon-btn" title="Notifications">♟<span class="dot"></span></button>
+        <div class="topbar-user">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name" style="color:var(--ink)">S. Amrani</div>
+            <div class="user-role">Agent</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <div style="display:flex; align-items:center; gap:9px; margin-bottom:4px">
+              <span class="badge badge-p1">P1 · Critique</span>
+              <span class="badge badge-live">En cours</span>
+              <span class="badge badge-sla">SLA 02:14</span>
+              <span class="badge badge-outline">Canal : Téléphone</span>
+            </div>
+            <h1 class="page-title">R-1042 · Facture double — novembre 2026</h1>
+            <p class="page-sub">Créée le 28/11/2026 à 10:02 · Dernière action à 10:41 · Équipe Facturation</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="showToast('Ticket réaffecté')">⇄ Réaffecter</button>
+            <button class="btn" onclick="showToast('Ticket mis en attente client')">⏸ Attente client</button>
+            <button class="btn btn-primary" onclick="showToast('Ticket clôturé — enquête CSAT envoyée')">✓ Clôturer</button>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <!-- Colonne client -->
+          <div>
+            <div class="panel">
+              <div class="panel-head"><h3>Client</h3><span class="badge badge-outline" style="margin-left:auto">Premium</span></div>
+              <div class="panel-body">
+                <div class="client-head">
+                  <div class="client-avatar">KI</div>
+                  <div>
+                    <div class="client-name">Karim Idrissi</div>
+                    <div class="client-meta">Client depuis 2019 · Casablanca</div>
+                  </div>
+                </div>
+                <div class="kv"><span>Téléphone</span><span>06 12 ** ** 45</span></div>
+                <div class="kv"><span>Email</span><span>k.idrissi@…</span></div>
+                <div class="kv"><span>Contrat</span><span>FT-8821</span></div>
+                <div class="kv"><span>Offre</span><span>Fibre 200 M</span></div>
+                <div class="kv"><span>Ancienneté</span><span>7 ans</span></div>
+                <div class="section-label">Contrats</div>
+                <div class="kv"><span>FT-8821</span><span><span class="badge badge-live">Actif</span></span></div>
+                <div class="kv"><span>FT-7710</span><span><span class="badge badge-neutral">Résilié</span></span></div>
+                <div class="section-label">Factures récentes</div>
+                <div class="kv"><span>Nov. 2026</span><span>249 DH</span></div>
+                <div class="kv"><span>Oct. 2026</span><span>249 DH</span></div>
+                <div class="kv"><span>Sep. 2026</span><span>249 DH</span></div>
+                <div class="section-label">État réseau (7 j)</div>
+                <div class="kv"><span>Incident</span><span>Aucun</span></div>
+                <div class="kv"><span>Dernier test</span><span>18/11 · 198 Mb/s</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Historique client</h3></div>
+              <div class="panel-body">
+                <div class="kv"><span>R-0987 · 12/09</span><span>Facture erronée</span></div>
+                <div class="kv"><span>R-0761 · 03/06</span><span>Box remplacée</span></div>
+                <div class="kv"><span>R-0542 · 18/02</span><span>Débit lent</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne ticket -->
+          <div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Réclamation</h3>
+                <span class="badge badge-outline" style="margin-left:auto">Impact élevé · Urgence moyenne</span>
+              </div>
+              <div class="panel-body">
+                <div class="ticket-meta">
+                  <span class="badge badge-must">Facturation</span>
+                  <span class="badge badge-neutral">Facture erronée</span>
+                  <span class="badge badge-neutral">Double prélèvement</span>
+                </div>
+                <div class="ticket-desc">
+                  <p>« Bonjour, je viens de recevoir ma facture de novembre et je constate que le montant de 249 DH a été prélevé deux fois sur mon compte, le 25 et le 26 novembre. Je souhaite un remboursement rapide. »</p>
+                  <p class="muted small">Client contacté par téléphone le 28/11 à 10:40. Confirmation du double prélèvement par le back-office facturation.</p>
+                  <span class="attachment">▤ facture_novembre_2026.pdf · 1,2 Mo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Timeline</h3><span class="badge badge-outline" style="margin-left:auto">Audit</span></div>
+              <div class="panel-body">
+                <ul class="timeline">
+                  <li>
+                    <div class="t-time">28/11 · 10:02</div>
+                    <div class="t-text"><strong>Ticket créé</strong> — canal Téléphone</div>
+                    <div class="t-actor">S. Amrani</div>
+                  </li>
+                  <li>
+                    <div class="t-time">28/11 · 10:15</div>
+                    <div class="t-text">Affecté à l'équipe <strong>Facturation</strong> · priorité P1 calculée</div>
+                    <div class="t-actor">Système</div>
+                  </li>
+                  <li>
+                    <div class="t-time">28/11 · 10:22</div>
+                    <div class="t-text">Appel client — confirmation du double prélèvement</div>
+                    <div class="t-actor">S. Amrani</div>
+                  </li>
+                  <li>
+                    <div class="t-time">28/11 · 10:35</div>
+                    <div class="t-text">Article lié : <strong>« Facture double — procédure de remboursement »</strong></div>
+                    <div class="t-actor">S. Amrani</div>
+                  </li>
+                  <li class="alert">
+                    <div class="t-time">28/11 · 10:41</div>
+                    <div class="t-text"><strong>Alerte SLA 80 %</strong> — notification envoyée à l'agent et au superviseur</div>
+                    <div class="t-actor">Système</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Réponse au client</h3></div>
+              <div class="panel-body">
+                <textarea class="note" placeholder="Rédiger la réponse…">Bonjour M. Idrissi, nous avons bien identifié le double prélèvement de 249 DH. Le remboursement sera effectué sous 48 h ouvrées. Vous recevrez une confirmation par SMS. Nous restons à votre disposition.</textarea>
+                <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px">
+                  <button class="btn btn-sm">Enregistrer le brouillon</button>
+                  <button class="btn btn-sm btn-primary" onclick="showToast('Réponse envoyée au client')">Envoyer au client</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne actions -->
+          <div>
+            <div class="panel">
+              <div class="panel-head"><h3>Actions rapides</h3></div>
+              <div class="panel-body">
+                <div class="action-list">
+                  <button class="action-btn" onclick="showToast('Article « Facture double » lié au ticket')"><span class="ico">▤</span> Lier un article</button>
+                  <button class="action-btn" onclick="showToast('Réponse type insérée')"><span class="ico">✎</span> Réponse type</button>
+                  <button class="action-btn" onclick="showToast('Demande de pièce envoyée')"><span class="ico">＋</span> Demander une pièce</button>
+                  <button class="action-btn" onclick="showToast('Transfert vers le back-office facturation')"><span class="ico">⇄</span> Transférer</button>
+                  <button class="action-btn" onclick="showToast('Escalade au superviseur')"><span class="ico">⚑</span> Escalader</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Notes internes</h3></div>
+              <div class="panel-body">
+                <textarea class="note" placeholder="Ajouter une note visible uniquement par les équipes…" style="min-height:96px">Vérifier avec la banque si le second prélèvement est bien passé. Si oui, remboursement + geste commercial de 50 DH.</textarea>
+                <button class="btn btn-sm" style="margin-top:8px" onclick="showToast('Note interne ajoutée')">Ajouter la note</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Conformité</h3></div>
+              <div class="panel-body">
+                <div class="kv"><span>Données personnelles</span><span>Loi 09-08</span></div>
+                <div class="kv"><span>Conservation</span><span>3 ans</span></div>
+                <div class="kv"><span>Journal d'audit</span><span>Actif</span></div>
+                <div class="kv"><span>Dernière revue</span><span>28/11 · 10:15</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

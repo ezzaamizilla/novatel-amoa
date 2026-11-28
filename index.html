@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Dossier AMOA — Refonte du parcours de réclamations clients</title>
+  <meta name="description" content="Cas d'étude académique AMOA : refonte du parcours de réclamations clients d'un opérateur télécom fictif. Contexte fictif, chiffres hypothétiques.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* ---------- Compléments propres au dossier ---------- */
+    .cover .cover-inner { padding-bottom: 24mm; }
+
+    .fragmentation { display: flex; align-items: stretch; gap: 2.5mm; }
+    .frag-col { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.5mm; }
+    .frag-col .frag-title { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 800; margin-bottom: 1.5mm; }
+    .frag-item { font-size: 7.2pt; padding: 1mm 0; border-bottom: 1px dashed #e3ebf4; }
+    .frag-item:last-child { border-bottom: 0; }
+    .frag-arrow { display: grid; place-items: center; color: var(--cyan); font-size: 14pt; font-weight: 800; }
+
+    .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; }
+    .journey-step { display: flex; gap: 2.2mm; align-items: flex-start; padding: 1.8mm 0; border-bottom: 1px dashed #e3ebf4; }
+    .journey-step .jn { flex: 0 0 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 7pt; font-weight: 800; }
+    .journey-step .jt { font-size: 7.4pt; line-height: 1.35; }
+    .journey-step .jt strong { display: block; font-size: 8pt; }
+
+    .matrix-wrap { display: grid; grid-template-columns: 12mm repeat(3, 1fr); gap: 1.2mm; }
+    .matrix-wrap .m-label { display: grid; place-items: center; font-size: 6.4pt; font-weight: 800; color: var(--muted); text-align: center; }
+    .matrix-cell { border-radius: 1.5mm; padding: 1.8mm; min-height: 12mm; font-size: 6.6pt; font-weight: 700; }
+    .matrix-cell.p1 { background: #f3c6ce; color: #7e2d3a; }
+    .matrix-cell.p2 { background: #f6d7b8; color: #7a4a1c; }
+    .matrix-cell.p3 { background: #bfe8e1; color: #1f5f56; }
+    .matrix-cell .mx { display: block; font-size: 10pt; font-weight: 900; line-height: 1.1; }
+
+    .gantt th.week { width: 5.1mm; }
+    .gantt td { border-bottom: 1px solid #edf2f7; }
+    .gantt td.week-cell { padding: 1.2mm 0.4mm; }
+    .gantt .bar { height: 3mm; border-radius: 0.8mm; }
+    .milestones { display: flex; gap: 1.5mm; }
+    .milestone { flex: 1; border-left: 0.9mm solid var(--cyan); background: #f8fafc; padding: 1.5mm 2mm; font-size: 6.4pt; }
+    .milestone strong { display: block; font-size: 6.8pt; }
+
+    .screen-note { font-size: 7.2pt; color: #33415c; }
+    .screen-note ul { margin: 1mm 0 0; padding-left: 3.5mm; }
+    .screen-note li { margin-bottom: 1mm; }
+    .trace { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: 1.5mm; }
+
+    .annex-table td { font-size: 7pt; }
+    .annex-table a { color: var(--blue); text-decoration: none; }
+
+    .big-quote { font-size: 11pt; line-height: 1.4; color: var(--navy); font-weight: 600; border-left: 1mm solid var(--orange); padding-left: 3mm; margin: 2mm 0 3mm; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+    .kpi-strip .k { background: var(--navy); color: #fff; border-radius: 2.5mm; padding: 2.5mm; }
+    .kpi-strip .k .v { font-size: 15pt; font-weight: 800; line-height: 1; }
+    .kpi-strip .k .l { font-size: 6.4pt; color: #b8cfe4; margin-top: 1mm; text-transform: uppercase; letter-spacing: .07em; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ PAGE 1 — COUVERTURE -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="cover-brand">
+      <div class="cover-mark">N</div>
+      <div>
+        <div class="cover-brand-name">NovaTel</div>
+        <div class="cover-brand-sub">Service client · Cas d'étude AMOA</div>
+      </div>
+    </div>
+
+    <div class="cover-kicker">Dossier de conception AMOA · Version 1.0 · 2026</div>
+    <h1>Refonte du parcours de <span>réclamations clients</span></h1>
+    <p class="cover-sub">Un parcours omnicanal, priorisé et piloté pour un opérateur télécom fictif de 2 millions de clients B2C.</p>
+
+    <div class="cover-tags">
+      <span class="cover-tag">Cadrage &amp; périmètre</span>
+      <span class="cover-tag">BPMN 2.0 AS-IS / TO-BE</span>
+      <span class="cover-tag">Backlog 18 user stories</span>
+      <span class="cover-tag">Maquettes basse fidélité</span>
+      <span class="cover-tag">Plan de recette UAT</span>
+      <span class="cover-tag">Conduite du changement</span>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-author">
+        Zakaria Ezzaami
+        <span>Élève ingénieur INPT — Innovation &amp; AMOA · Rabat</span>
+      </div>
+      <div class="cover-meta">
+        15 pages · 4 artefacts annexés<br>
+        Novembre 2026
+      </div>
+    </div>
+  </div>
+  <div class="cover-fictif">Cas d'étude académique — NovaTel est fictif. Les chiffres sont des hypothèses et des cibles, pas des résultats.</div>
+</section>
+
+<!-- ============================================================ PAGE 2 — SOMMAIRE & SYNTHÈSE -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">Dossier AMOA · Novembre 2026</div>
+  </header>
+
+  <h2>Sommaire &amp; synthèse</h2>
+
+  <div class="two-col wide-left" style="margin-bottom:4mm">
+    <div>
+      <div class="eyebrow">Plan du dossier</div>
+      <div class="toc">
+        <div class="toc-item"><span class="n">01</span><span class="t">Contexte &amp; problème</span><span class="p">03</span></div>
+        <div class="toc-item"><span class="n">02</span><span class="t">Objectifs &amp; KPI</span><span class="p">04</span></div>
+        <div class="toc-item"><span class="n">03</span><span class="t">Périmètre, acteurs, RACI</span><span class="p">05</span></div>
+        <div class="toc-item"><span class="n">04</span><span class="t">Processus AS-IS</span><span class="p">06</span></div>
+        <div class="toc-item"><span class="n">05</span><span class="t">Processus TO-BE</span><span class="p">07</span></div>
+        <div class="toc-item"><span class="n">06</span><span class="t">Backlog produit</span><span class="p">08</span></div>
+        <div class="toc-item"><span class="n">07</span><span class="t">Règles &amp; exigences non fonctionnelles</span><span class="p">09</span></div>
+        <div class="toc-item"><span class="n">08</span><span class="t">Maquettes — parcours agent</span><span class="p">10</span></div>
+        <div class="toc-item"><span class="n">09</span><span class="t">Maquettes — pilotage &amp; client</span><span class="p">11</span></div>
+        <div class="toc-item"><span class="n">10</span><span class="t">Plan de recette UAT</span><span class="p">12</span></div>
+        <div class="toc-item"><span class="n">11</span><span class="t">Conduite du changement</span><span class="p">13</span></div>
+        <div class="toc-item"><span class="n">12</span><span class="t">Planning &amp; risques</span><span class="p">14</span></div>
+        <div class="toc-item"><span class="n">13</span><span class="t">Bilan, limites &amp; annexes</span><span class="p">15</span></div>
+      </div>
+
+      <div class="eyebrow" style="margin-top:5mm">Les artefacts</div>
+      <div class="two-col" style="gap:2mm">
+        <div class="pill"><span class="dot"></span> BPMN 2.0 (2 fichiers)</div>
+        <div class="pill"><span class="dot"></span> Backlog CSV (18 US)</div>
+        <div class="pill"><span class="dot"></span> UAT CSV (14 scénarios)</div>
+        <div class="pill"><span class="dot"></span> 5 maquettes HTML</div>
+        <div class="pill"><span class="dot"></span> KPI CSV</div>
+        <div class="pill"><span class="dot"></span> Visualiseur BPMN</div>
+      </div>
+    </div>
+
+    <div class="card navy">
+      <div class="eyebrow" style="color:#9fd8ff">En une phrase</div>
+      <p style="font-size:9.4pt;line-height:1.45;color:#e8f4ff;margin-bottom:3mm">NovaTel subit <strong style="color:#fff">1 200 réclamations par jour</strong> sur quatre canaux, sans vision client unique ni pilotage fiable des délais. Le projet structure un parcours omnicanal, priorisé et mesuré.</p>
+      <div class="stat-line" style="border-color:rgba(255,255,255,.15)"><span class="k" style="color:#b8cfe4">Réclamations / jour</span><span class="v" style="color:#fff">1 200</span></div>
+      <div class="stat-line" style="border-color:rgba(255,255,255,.15)"><span class="k" style="color:#b8cfe4">Recontacts à 7 jours</span><span class="v" style="color:#fff">35 %</span></div>
+      <div class="stat-line" style="border-color:rgba(255,255,255,.15)"><span class="k" style="color:#b8cfe4">Respect SLA</span><span class="v" style="color:#fff">62 %</span></div>
+      <div class="stat-line" style="border:0"><span class="k" style="color:#b8cfe4">CSAT</span><span class="v" style="color:#fff">3,1 / 5</span></div>
+    </div>
+  </div>
+
+  <div class="three-col" style="margin-bottom:3.5mm">
+    <div class="card">
+      <div class="card-title"><div class="ico">1</div><h3>Le problème</h3></div>
+      <p class="small">Quatre canaux, trois outils, aucun identifiant commun. Le client répète son problème, l'agent reconstruit le contexte, le superviseur pilote sous Excel.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ico">2</div><h3>L'approche</h3></div>
+      <p class="small">Cadrer le périmètre, modéliser l'AS-IS et le TO-BE, prioriser un backlog MoSCoW, prototyper les écrans, préparer la recette et l'adoption.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ico">3</div><h3>La promesse</h3></div>
+      <p class="small">Un point d'entrée unique, une priorisation objective, des SLA suivis, une base de connaissances et un pilotage temps réel des causes racines.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Périmètre de l'exercice :</strong> dossier de conception AMOA, pas un déploiement. Les chiffres présentés sont des hypothèses de travail et des objectifs cibles. Aucun résultat de production n'est revendiqué.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">02 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 3 — CONTEXTE -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">01 · Contexte &amp; problème</div>
+  </header>
+
+  <h2>Un service client fragmenté, sous tension</h2>
+  <p class="lead">NovaTel est un opérateur télécom fictif de <strong>2 millions de clients B2C</strong>. Chaque jour, environ <strong>1 200 réclamations</strong> arrivent par quatre canaux et sont traitées dans des outils qui ne se parlent pas.</p>
+
+  <div class="kpi-grid" style="margin:3mm 0 4mm">
+    <div class="kpi">
+      <div class="label">Volume quotidien</div>
+      <div class="value">1 200</div>
+      <div class="delta neutral">réclamations / jour</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Recontacts &lt; 7 jours</div>
+      <div class="value">35<small>%</small></div>
+      <div class="delta down">le client rappelle</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Respect des SLA</div>
+      <div class="value">62<small>%</small></div>
+      <div class="delta down">38 % hors délai</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Satisfaction (CSAT)</div>
+      <div class="value">3,1<small>/5</small></div>
+      <div class="delta down">sous la cible</div>
+    </div>
+  </div>
+
+  <div class="eyebrow">La chaîne brisée</div>
+  <div class="fragmentation" style="margin-bottom:4mm">
+    <div class="frag-col">
+      <div class="frag-title">4 canaux d'entrée</div>
+      <div class="frag-item">Agence</div>
+      <div class="frag-item">Téléphone</div>
+      <div class="frag-item">Email</div>
+      <div class="frag-item">Réseaux sociaux</div>
+    </div>
+    <div class="frag-arrow">→</div>
+    <div class="frag-col">
+      <div class="frag-title">3 systèmes non synchronisés</div>
+      <div class="frag-item">CRM relation client</div>
+      <div class="frag-item">Facturation</div>
+      <div class="frag-item">Supervision réseau</div>
+    </div>
+    <div class="frag-arrow">→</div>
+    <div class="frag-col" style="background:var(--red-soft);border-color:#f3c6ce">
+      <div class="frag-title" style="color:#a83243">0 vue unifiée</div>
+      <div class="frag-item">Pas d'identifiant client commun</div>
+      <div class="frag-item">Tickets perdus ou en doublon</div>
+      <div class="frag-item">Reporting reconstruit sous Excel</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:3mm">
+    <div>
+      <div class="eyebrow red">Symptômes observés</div>
+      <ul class="cross">
+        <li><strong>Vision 360 absente :</strong> l'agent cherche l'information dans trois écrans.</li>
+        <li><strong>Routage manuel :</strong> le ticket circule par email et téléphone.</li>
+        <li><strong>Aucun SLA alerté :</strong> les délais sont constatés après coup.</li>
+        <li><strong>Réponses réinventées :</strong> pas de base de connaissances partagée.</li>
+        <li><strong>Causes racines non traitées :</strong> les mêmes motifs reviennent chaque mois.</li>
+        <li><strong>Expérience dégradée :</strong> répétitions, délais, absence de suivi.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow orange">Coût du statu quo (hypothèses)</div>
+      <div class="card soft">
+        <div class="stat-line"><span class="k">Recontacts par jour</span><span class="v">420</span></div>
+        <div class="stat-line"><span class="k">Temps agent consommé</span><span class="v">84 h / jour</span></div>
+        <div class="stat-line"><span class="k">Part des motifs réseau</span><span class="v">38 %</span></div>
+        <div class="stat-line"><span class="k">Analyse des causes racines</span><span class="v">inexistante</span></div>
+        <p class="tiny muted" style="margin:1.5mm 0 0">Calcul : 1 200 × 35 % × 12 min = 84 h de traitement répété par jour. Hypothèse de travail, non mesure réelle.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout red" style="margin-bottom:3mm">
+    <strong>Problème central :</strong> NovaTel ne dispose ni d'une vision unique du client et de sa réclamation, ni d'un pilotage fiable des délais et de la qualité. Les outils traitent des tickets ; personne ne pilote le parcours.
+  </div>
+
+  <div class="two-col">
+    <div class="card cyan">
+      <h3>Pourquoi c'est un sujet AMOA</h3>
+      <p class="small">Il faut arbitrer le périmètre, aligner métier et IT, formaliser des règles de gestion, prioriser un backlog et préparer l'adoption. Le logiciel n'est qu'une partie de la réponse.</p>
+    </div>
+    <div class="card">
+      <h3>La question directrice</h3>
+      <p class="small"><strong>Comment offrir au client un point de contact unique, tout en donnant aux équipes une priorisation claire et un pilotage fiable des délais ?</strong></p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">03 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 4 — OBJECTIFS & KPI -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">02 · Objectifs &amp; KPI</div>
+  </header>
+
+  <h2>Des objectifs mesurables, pas des intentions</h2>
+  <p>Chaque objectif est relié à un indicateur, une cible et un horizon. Les valeurs de départ sont des hypothèses de cadrage à confirmer par une mesure de baseline sur quatre semaines.</p>
+
+  <table class="table-compact" style="margin:3mm 0 4mm">
+    <thead>
+      <tr><th style="width:38%">Objectif métier</th><th>Indicateur</th><th class="center">Départ</th><th class="center">Cible</th><th>Horizon</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Unifier la réception</strong></td><td>Canaux intégrés dans l'outil unique</td><td class="center">0 / 4</td><td class="center"><strong>4 / 4</strong></td><td>Mise en service</td></tr>
+      <tr><td><strong>Réduire le temps de traitement</strong></td><td>AHT (temps moyen de traitement)</td><td class="center">12 min</td><td class="center"><strong>≤ 9 min 36</strong></td><td>J+90</td></tr>
+      <tr><td><strong>Réduire les recontacts</strong></td><td>Taux de recontact à 7 jours</td><td class="center">35 %</td><td class="center"><strong>≤ 24,5 %</strong></td><td>J+90</td></tr>
+      <tr><td><strong>Tenir les délais</strong></td><td>Respect des SLA</td><td class="center">62 %</td><td class="center"><strong>≥ 90 %</strong></td><td>J+90</td></tr>
+      <tr><td><strong>Améliorer la satisfaction</strong></td><td>CSAT post-résolution</td><td class="center">3,1 / 5</td><td class="center"><strong>≥ 4,0 / 5</strong></td><td>J+90</td></tr>
+      <tr><td><strong>Traiter les causes racines</strong></td><td>Top 10 des récurrences documentées</td><td class="center">0</td><td class="center"><strong>10</strong></td><td>J+60</td></tr>
+      <tr><td><strong>Piloter l'activité</strong></td><td>Dashboard temps réel</td><td class="center">Excel mensuel</td><td class="center"><strong>Temps réel</strong></td><td>Mise en service</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col wide-left">
+    <div>
+      <div class="eyebrow">Définitions des KPI</div>
+      <table class="table-compact table-zebra">
+        <thead><tr><th>KPI</th><th>Formule / source</th><th>Fréquence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AHT</strong></td><td>Temps total de traitement / tickets traités</td><td>Quotidien</td></tr>
+          <tr><td><strong>FCR</strong></td><td>Tickets résolus au 1<sup>er</sup> contact / total</td><td>Hebdomadaire</td></tr>
+          <tr><td><strong>Recontact</strong></td><td>Clients qui recontactent sous 7 jours / total</td><td>Hebdomadaire</td></tr>
+          <tr><td><strong>SLA</strong></td><td>Tickets dans le délai / tickets clos</td><td>Temps réel</td></tr>
+          <tr><td><strong>Backlog</strong></td><td>Tickets ouverts en fin de journée</td><td>Quotidien</td></tr>
+          <tr><td><strong>CSAT</strong></td><td>Moyenne des notes post-résolution (1–5)</td><td>Quotidien</td></tr>
+          <tr><td><strong>Récurrence</strong></td><td>Pareto des motifs sur la période</td><td>Mensuel</td></tr>
+          <tr><td><strong>Adoption</strong></td><td>Agents actifs / agents ciblés</td><td>Hebdomadaire</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="eyebrow orange">Trajectoire cible</div>
+      <div class="card soft" style="margin-bottom:2.5mm">
+        <div class="bar-row"><span>SLA</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">90 %</span></div>
+        <div class="bar-row"><span>Recontact</span><div class="bar-track"><div class="bar-fill orange" style="width:24.5%"></div></div><span class="bar-val">24,5 %</span></div>
+        <div class="bar-row"><span>CSAT</span><div class="bar-track"><div class="bar-fill green" style="width:80%"></div></div><span class="bar-val">4,0 / 5</span></div>
+        <div class="bar-row"><span>AHT</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">−20 %</span></div>
+        <p class="tiny muted" style="margin:1.5mm 0 0">Barres = niveau cible. La baseline est mesurée avant le pilote, puis suivie chaque semaine.</p>
+      </div>
+      <div class="card">
+        <h3>Gouvernance de la mesure</h3>
+        <ul class="clean small">
+          <li><strong>Propriétaire :</strong> direction client, pas l'IT.</li>
+          <li><strong>Définition unique</strong> par KPI, validée en comité.</li>
+          <li><strong>Revue hebdomadaire</strong> opérationnelle, mensuelle sponsor.</li>
+          <li><strong>Aucun classement individuel</strong> en v1.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout orange" style="margin-top:3mm">
+    <strong>Prudence :</strong> « −30 % de recontacts » ou « 90 % de SLA » sont des cibles de projet. Elles servent à dimensionner les efforts et à décider des arbitrages, pas à démontrer un résultat.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">04 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 5 — PÉRIMÈTRE / ACTEURS / RACI -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">03 · Périmètre, acteurs &amp; RACI</div>
+  </header>
+
+  <h2>Un périmètre tenable, des responsabilités explicites</h2>
+
+  <div class="two-col" style="margin-bottom:3mm">
+    <div class="card green">
+      <div class="eyebrow" style="color:#1f5f56">Dans le périmètre</div>
+      <ul class="check small">
+        <li>Réclamations <strong>B2C</strong> : réseau, facturation, équipement, service client.</li>
+        <li>Les <strong>4 canaux</strong> : agence, téléphone, email, réseaux sociaux.</li>
+        <li>Le cycle complet : réception → qualification → routage → traitement → clôture → feedback.</li>
+        <li>Le reporting, le Pareto et les causes racines.</li>
+        <li>Les rôles, permissions et le journal d'audit.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="eyebrow" style="color:#a83243">Hors périmètre</div>
+      <ul class="cross small">
+        <li>Réclamations <strong>B2B</strong> et grands comptes.</li>
+        <li>Litiges juridiques et contentieux.</li>
+        <li>Fraude et recouvrement.</li>
+        <li>Remplacement du CRM ou de la facturation.</li>
+        <li>Chatbot intelligent et voicebot (phase 2).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-bottom:3mm">
+    <div class="three-col" style="gap:4mm">
+      <div><h4>Contraintes</h4><p class="tiny">CRM et facturation conservés ; intégration par API ou fichiers ; conformité loi 09-08 / RGPD ; pilote sur une région avant généralisation.</p></div>
+      <div><h4>Hypothèses</h4><p class="tiny">2 squads de 4 développeurs, 1 AMOA à temps plein, 1 AMOE, sponsors disponibles, API documentées et environnements de test accessibles.</p></div>
+      <div><h4>Décisions structurantes</h4><p class="tiny">Ticket unique comme objet central ; priorité calculée impact × urgence ; SLA par catégorie ; journal d'audit non modifiable.</p></div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Acteurs et attentes</div>
+  <table class="table-compact table-zebra" style="margin-bottom:3mm">
+    <thead><tr><th style="width:22%">Acteur</th><th style="width:38%">Rôle dans le parcours</th><th>Attente principale</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Client</strong></td><td>Dépose, suit et évalue sa réclamation</td><td>Être reconnu, informé et remboursé dans le délai annoncé</td></tr>
+      <tr><td><strong>Agent</strong></td><td>Qualifie, traite et clôture</td><td>Un écran unique, des règles claires, moins de recherche</td></tr>
+      <tr><td><strong>Superviseur</strong></td><td>Arbitre, escalade, pilote l'équipe</td><td>Une vision temps réel et des alertes avant dépassement</td></tr>
+      <tr><td><strong>Back-office</strong></td><td>Investigue les cas techniques</td><td>Des files qualifiées et des SLA partagés</td></tr>
+      <tr><td><strong>IT / AMOE</strong></td><td>Construit et intègre</td><td>Des exigences stables et testables</td></tr>
+      <tr><td><strong>Qualité</strong></td><td>Contrôle, analyse les causes racines</td><td>Des données fiables et un journal d'audit</td></tr>
+      <tr><td><strong>DPO / juridique</strong></td><td>Valide la conformité</td><td>Minimisation, durée de conservation, traçabilité</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eyebrow">RACI simplifié</div>
+  <table class="table-compact" style="font-size:7pt">
+    <thead>
+      <tr><th>Activité</th><th class="center">Client</th><th class="center">Agent</th><th class="center">Superviseur</th><th class="center">Back-office</th><th class="center">IT / AMOE</th><th class="center">Qualité</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Déposer une réclamation</td><td class="center">R</td><td class="center">I</td><td class="center">I</td><td class="center">I</td><td class="center">I</td><td class="center">I</td></tr>
+      <tr><td>Qualifier et prioriser</td><td class="center">I</td><td class="center">R</td><td class="center">A</td><td class="center">C</td><td class="center">I</td><td class="center">I</td></tr>
+      <tr><td>Router le ticket</td><td class="center">I</td><td class="center">R</td><td class="center">A</td><td class="center">C</td><td class="center">I</td><td class="center">I</td></tr>
+      <tr><td>Traiter la réclamation</td><td class="center">I</td><td class="center">R</td><td class="center">A</td><td class="center">R</td><td class="center">C</td><td class="center">I</td></tr>
+      <tr><td>Respecter le SLA</td><td class="center">I</td><td class="center">R</td><td class="center">A</td><td class="center">R</td><td class="center">I</td><td class="center">C</td></tr>
+      <tr><td>Tester en UAT</td><td class="center">C</td><td class="center">R</td><td class="center">A</td><td class="center">R</td><td class="center">C</td><td class="center">C</td></tr>
+      <tr><td>Piloter les KPI</td><td class="center">I</td><td class="center">I</td><td class="center">R</td><td class="center">C</td><td class="center">C</td><td class="center">A</td></tr>
+      <tr><td>Analyser les causes</td><td class="center">I</td><td class="center">C</td><td class="center">A</td><td class="center">R</td><td class="center">C</td><td class="center">R</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny muted" style="margin-top:1mm">R = réalise · A = approuve · C = consulté · I = informé. Le client est acteur du parcours, pas seulement destinataire.</p>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">05 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 6 — AS-IS -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">04 · Processus AS-IS</div>
+  </header>
+
+  <h2>AS-IS : un parcours que personne ne voit en entier</h2>
+  <p>La modélisation BPMN met en évidence quatre acteurs et une succession d'étapes dont plusieurs sont <strong>conditionnelles</strong> : le ticket est parfois créé, parfois transféré, parfois clôturé. C'est précisément cette variabilité qui rend le pilotage impossible.</p>
+
+  <div class="process-figure" style="margin:3mm 0 2mm">
+    <img src="bpmn/exports/as_is.svg" alt="Diagramme BPMN AS-IS du parcours de réclamation NovaTel">
+    <div class="figure-caption">Figure 1 — AS-IS : quatre canaux, des outils séparés, un reporting manuel. Les points rouges signalent les frictions.</div>
+  </div>
+
+  <div class="two-col wide-left" style="margin-top:3mm">
+    <div>
+      <div class="eyebrow red">Six points de friction</div>
+      <table class="table-compact table-zebra">
+        <thead><tr><th style="width:30%">Friction</th><th>Effet observable</th><th style="width:20%">Indicateur</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pas de vision 360</strong></td><td>L'agent consulte CRM, facturation et réseau séparément</td><td>AHT 12 min</td></tr>
+          <tr><td><strong>Ticket non systématique</strong></td><td>Une partie des demandes n'est jamais tracée</td><td>Volume sous-estimé</td></tr>
+          <tr><td><strong>Routage manuel</strong></td><td>Le ticket circule par email, sans priorité ni compétence</td><td>Délai de prise en charge</td></tr>
+          <tr><td><strong>Aucun SLA suivi</strong></td><td>Le dépassement est constaté après la réclamation</td><td>SLA 62 %</td></tr>
+          <tr><td><strong>Réponses réinventées</strong></td><td>Chaque agent reconstruit la solution</td><td>FCR 67 %</td></tr>
+          <tr><td><strong>Reporting manuel</strong></td><td>Extraction Excel, consolidation, données tardives</td><td>D+15 jours</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="eyebrow orange">Trois ruptures majeures</div>
+      <div class="card red" style="margin-bottom:2mm">
+        <h4>1. Rupture d'identité</h4>
+        <p class="tiny" style="margin:0">Le client n'est pas reconnu d'un canal à l'autre. Chaque contact repart de zéro.</p>
+      </div>
+      <div class="card orange" style="margin-bottom:2mm">
+        <h4>2. Rupture de traitement</h4>
+        <p class="tiny" style="margin:0">Le ticket n'a pas de propriétaire clair ni de délai opposable. Il peut se perdre.</p>
+      </div>
+      <div class="card" style="margin-bottom:2mm">
+        <h4>3. Rupture de pilotage</h4>
+        <p class="tiny" style="margin:0">Les données arrivent trop tard et ne permettent pas d'agir sur les causes.</p>
+      </div>
+      <div class="callout red">
+        <strong>Constat :</strong> le problème n'est pas l'absence d'outil, mais l'absence de <strong>fil conducteur</strong> entre les outils.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:3mm">
+    <strong>Lecture AMOA :</strong> avant de spécifier une solution, l'AS-IS sert à objectiver les frictions, à chiffrer les hypothèses et à aligner les acteurs sur ce qui doit changer. Le BPMN est un support de discussion, pas un livrable décoratif.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">06 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 7 — TO-BE -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">05 · Processus TO-BE</div>
+  </header>
+
+  <h2>TO-BE : un parcours omnicanal, priorisé et piloté</h2>
+  <p>Le parcours cible s'appuie sur un <strong>ticket unique</strong>, une <strong>vision client 360</strong>, une <strong>priorisation objective</strong> et un <strong>chronomètre SLA</strong>. Le système assiste l'agent ; il ne décide pas à sa place.</p>
+
+  <div class="process-figure" style="margin:3mm 0 2mm">
+    <img src="bpmn/exports/to_be.svg" alt="Diagramme BPMN TO-BE du parcours de réclamation NovaTel">
+    <div class="figure-caption">Figure 2 — TO-BE : le système fournit le ticket, la vision 360, la priorité, le routage et le SLA ; l'agent garde la main sur la décision.</div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:3mm">Les huit étapes du parcours cible</div>
+  <div class="journey" style="margin-bottom:3mm">
+    <div class="journey-step"><div class="jn">1</div><div class="jt"><strong>Réception omnicanale</strong>4 canaux convergent vers un ticket unique avec référence.</div></div>
+    <div class="journey-step"><div class="jn">2</div><div class="jt"><strong>Identification &amp; vision 360</strong>Contrats, factures, réseau et historique en un écran.</div></div>
+    <div class="journey-step"><div class="jn">3</div><div class="jt"><strong>Qualification guidée</strong>Taxonomie à 3 niveaux, pièces jointes, consentement.</div></div>
+    <div class="journey-step"><div class="jn">4</div><div class="jt"><strong>Priorité objective</strong>Impact × urgence, surcharge motivée et tracée.</div></div>
+    <div class="journey-step"><div class="jn">5</div><div class="jt"><strong>Routage automatique</strong>Catégorie, région et compétence ; file de repli supervisée.</div></div>
+    <div class="journey-step"><div class="jn">6</div><div class="jt"><strong>Traitement assisté</strong>Base de connaissances, réponses suggérées, notes internes.</div></div>
+    <div class="journey-step"><div class="jn">7</div><div class="jt"><strong>SLA &amp; escalade</strong>Alerte à 80 %, escalade à 100 %, chrono suspendu en attente client.</div></div>
+    <div class="journey-step"><div class="jn">8</div><div class="jt"><strong>Clôture &amp; apprentissage</strong>Notification, CSAT, réouverture 7 jours, Pareto et actions correctives.</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">Gains attendus</div>
+      <table class="table-compact">
+        <thead><tr><th>Friction AS-IS</th><th>Réponse TO-BE</th><th>Gain visé</th></tr></thead>
+        <tbody>
+          <tr><td>Vision dispersée</td><td>Vue 360 synchronisée</td><td>AHT −20 %</td></tr>
+          <tr><td>Ticket perdu</td><td>Ticket unique + journal</td><td>100 % traçabilité</td></tr>
+          <tr><td>Routage manuel</td><td>Règles + file de repli</td><td>Prise en charge &lt; 15 min</td></tr>
+          <tr><td>SLA non suivi</td><td>Chrono + alertes 80 / 100 %</td><td>SLA ≥ 90 %</td></tr>
+          <tr><td>Réponses réinventées</td><td>Base de connaissances</td><td>FCR +10 pts</td></tr>
+          <tr><td>Causes non traitées</td><td>Pareto + actions correctives</td><td>Top 10 documenté</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="eyebrow orange">Ce qui change vraiment</div>
+      <ul class="check small">
+        <li><strong>Pour le client :</strong> une référence, un délai annoncé, un suivi et une réouverture possible.</li>
+        <li><strong>Pour l'agent :</strong> un écran unique, des règles explicites, moins de recherche.</li>
+        <li><strong>Pour le superviseur :</strong> des alertes avant dépassement, pas après.</li>
+        <li><strong>Pour l'entreprise :</strong> des données exploitables et des causes racines traitées.</li>
+      </ul>
+      <div class="callout green" style="margin-top:2.5mm">
+        <strong>Principe de conception :</strong> automatiser ce qui est répétable, laisser à l'humain ce qui demande du jugement. Aucune clôture ni réponse automatique.
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">07 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 8 — BACKLOG -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">06 · Backlog produit</div>
+  </header>
+
+  <h2>18 user stories, 69 points, un MVP en 4 semaines</h2>
+  <p>Le backlog est priorisé en MoSCoW. Le MVP regroupe les <strong>12 user stories Must (48 points)</strong> ; les Should et Could sont planifiées en releases ultérieures.</p>
+
+  <div class="kpi-strip" style="margin:3mm 0">
+    <div class="k"><div class="v">18</div><div class="l">User stories</div></div>
+    <div class="k"><div class="v">69</div><div class="l">Points d'estimation</div></div>
+    <div class="k"><div class="v">12 / 5 / 1</div><div class="l">Must / Should / Could</div></div>
+    <div class="k"><div class="v">48 pts</div><div class="l">Périmètre MVP</div></div>
+  </div>
+
+  <table class="table-compact table-zebra" style="font-size:7.2pt">
+    <thead>
+      <tr><th style="width:8%">ID</th><th style="width:14%">Épopée</th><th>User story (résumé)</th><th class="center" style="width:9%">MoSCoW</th><th class="center" style="width:7%">Pts</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>US01</strong></td><td>Réception</td><td>Déposer une réclamation depuis n'importe quel canal</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US02</strong></td><td>Réception</td><td>Créer un ticket complet via un formulaire guidé</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US03</strong></td><td>Réception</td><td>Retrouver un client pour éviter les doublons</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US04</strong></td><td>Vision 360</td><td>Voir contrats, factures, réseau et historique en un écran</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US05</strong></td><td>Vision 360</td><td>Consulter la timeline complète d'un ticket</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US06</strong></td><td>Qualification</td><td>Obtenir une priorité objective via impact × urgence</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US07</strong></td><td>Routage</td><td>Router automatiquement selon catégorie, région, compétence</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US08</strong></td><td>SLA</td><td>Être alerté à 80 % du SLA et escaladé à 100 %</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US09</strong></td><td>SLA</td><td>Réaffecter ou escalader un ticket avec motif</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US10</strong></td><td>Traitement</td><td>Rechercher et lier un article de connaissance</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US11</strong></td><td>Traitement</td><td>Créer et publier des articles versionnés</td><td class="center"><span class="badge should">Should</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US12</strong></td><td>Traitement</td><td>Recevoir des réponses suggérées</td><td class="center"><span class="badge could">Could</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US13</strong></td><td>Clôture</td><td>Être notifié à chaque changement de statut</td><td class="center"><span class="badge should">Should</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US14</strong></td><td>Clôture</td><td>Répondre à une enquête CSAT</td><td class="center"><span class="badge should">Should</span></td><td class="center">2</td></tr>
+      <tr><td><strong>US15</strong></td><td>Clôture</td><td>Rouvrir un ticket sous 7 jours</td><td class="center"><span class="badge should">Should</span></td><td class="center">3</td></tr>
+      <tr><td><strong>US16</strong></td><td>Pilotage</td><td>Suivre 6 KPI temps réel sur un dashboard</td><td class="center"><span class="badge must">Must</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US17</strong></td><td>Pilotage</td><td>Analyser les causes racines (Pareto, tendance)</td><td class="center"><span class="badge should">Should</span></td><td class="center">5</td></tr>
+      <tr><td><strong>US18</strong></td><td>Administration</td><td>Gérer rôles, permissions et journal d'audit</td><td class="center"><span class="badge must">Must</span></td><td class="center">3</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col" style="margin-top:3mm">
+    <div class="card green">
+      <h3>Definition of Ready</h3>
+      <ul class="check small">
+        <li>Critères d'acceptation rédigés et relus par le métier.</li>
+        <li>Maquette validée et parcours cliquable disponible.</li>
+        <li>Règles de gestion identifiées et sourcées.</li>
+        <li>Données de test disponibles et anonymisées.</li>
+        <li>Dépendance API qualifiée avec l'AMOE.</li>
+      </ul>
+    </div>
+    <div class="card cyan">
+      <h3>Definition of Done</h3>
+      <ul class="check small">
+        <li>Code revu et tests automatisés au vert.</li>
+        <li>Critères d'acceptation validés en UAT.</li>
+        <li>Documentation et aide en ligne mises à jour.</li>
+        <li>Aucun défaut bloquant ou majeur ouvert.</li>
+        <li>Démo réalisée devant le métier et le sponsor.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout orange" style="margin-top:2.5mm">
+    <strong>Hypothèse de capacité :</strong> 2 squads de 4 développeurs, vélocité cumulée ≈ 40 points par sprint de 2 semaines. Le MVP (48 pts) tient en 2 sprints, soit 4 semaines — hors dépendances API et recette.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">08 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 9 — RÈGLES & NFR -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">07 · Règles &amp; exigences</div>
+  </header>
+
+  <h2>Des règles explicites, des exigences testables</h2>
+  <p>Les règles de gestion fixent le comportement attendu du système ; les exigences non fonctionnelles fixent le niveau de service. Les unes comme les autres doivent être vérifiables en recette.</p>
+
+  <div class="two-col wide-left" style="margin-top:3mm">
+    <div>
+      <div class="eyebrow">Règles de gestion</div>
+      <ol style="margin:0;padding-left:4.5mm;font-size:7.5pt;line-height:1.4">
+        <li><strong>Priorité = impact × urgence</strong> sur une matrice 3 × 3.</li>
+        <li>Une réclamation <strong>réglementaire</strong> est automatiquement P1 avec un SLA de 24 h.</li>
+        <li>Un client à <strong>forte valeur</strong> est routé vers une file dédiée.</li>
+        <li>Un <strong>doublon détecté sous 48 h</strong> est fusionné avec le ticket principal.</li>
+        <li>Un ticket peut être <strong>rouvert sous 7 jours</strong> ; au-delà, un nouveau ticket est créé.</li>
+        <li>SLA par catégorie : réseau 48 h, facturation 72 h, équipement 5 jours ouvrés.</li>
+        <li><strong>Alerte à 80 %</strong> du SLA ; <strong>escalade</strong> au dépassement.</li>
+        <li>Le client est <strong>notifié</strong> à chaque changement de statut.</li>
+        <li>Un agent ne peut pas <strong>supprimer</strong> un ticket ; il clôture avec un motif.</li>
+        <li>Les données sont conservées <strong>3 ans</strong>, puis anonymisées.</li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="eyebrow orange">Matrice de priorité</div>
+      <div class="matrix-wrap" style="margin-bottom:2mm">
+        <div class="m-label"></div>
+        <div class="m-label">Impact faible</div>
+        <div class="m-label">Impact moyen</div>
+        <div class="m-label">Impact élevé</div>
+
+        <div class="m-label">Urgence élevée</div>
+        <div class="matrix-cell p2"><span class="mx">P2</span>score 3</div>
+        <div class="matrix-cell p1"><span class="mx">P1</span>score 6</div>
+        <div class="matrix-cell p1"><span class="mx">P1</span>score 9</div>
+
+        <div class="m-label">Urgence moyenne</div>
+        <div class="matrix-cell p3"><span class="mx">P3</span>score 2</div>
+        <div class="matrix-cell p2"><span class="mx">P2</span>score 4</div>
+        <div class="matrix-cell p1"><span class="mx">P1</span>score 6</div>
+
+        <div class="m-label">Urgence faible</div>
+        <div class="matrix-cell p3"><span class="mx">P3</span>score 1</div>
+        <div class="matrix-cell p3"><span class="mx">P3</span>score 2</div>
+        <div class="matrix-cell p2"><span class="mx">P2</span>score 3</div>
+      </div>
+      <p class="tiny muted">P1 = 6–9 · P2 = 3–5 · P3 = 1–2. Une surcharge de priorité est possible avec motif et trace d'audit.</p>
+
+      <div class="eyebrow" style="margin-top:3mm">SLA par catégorie</div>
+      <table class="table-compact">
+        <thead><tr><th>Catégorie</th><th class="center">Délai</th><th class="center">Priorité</th></tr></thead>
+        <tbody>
+          <tr><td>Réglementaire</td><td class="center"><strong>24 h</strong></td><td class="center"><span class="badge p1">P1</span></td></tr>
+          <tr><td>Réseau</td><td class="center">48 h</td><td class="center"><span class="badge p1">P1</span></td></tr>
+          <tr><td>Facturation</td><td class="center">72 h</td><td class="center"><span class="badge p2">P2</span></td></tr>
+          <tr><td>Service client</td><td class="center">72 h</td><td class="center"><span class="badge p2">P2</span></td></tr>
+          <tr><td>Équipement</td><td class="center">5 j ouvrés</td><td class="center"><span class="badge p3">P3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:4mm">Exigences non fonctionnelles</div>
+  <table class="table-compact table-zebra">
+    <thead><tr><th style="width:20%">Domaine</th><th>Exigence</th><th style="width:28%">Critère de vérification</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Performance</strong></td><td>Affichage d'un ticket &lt; 2 s ; 500 agents simultanés</td><td>Test de charge au 95<sup>e</sup> percentile</td></tr>
+      <tr><td><strong>Disponibilité</strong></td><td>99,5 % en heures ouvrées</td><td>Supervision et historique d'incidents</td></tr>
+      <tr><td><strong>Sécurité</strong></td><td>Authentification forte, RBAC, chiffrement en transit</td><td>Audit sécurité et tests d'accès</td></tr>
+      <tr><td><strong>Données personnelles</strong></td><td>Conformité loi 09-08 / RGPD, minimisation, conservation 3 ans</td><td>Revue DPO et registre de traitement</td></tr>
+      <tr><td><strong>Traçabilité</strong></td><td>Journal d'audit horodaté, non modifiable</td><td>Contrôle d'intégrité et test de suppression</td></tr>
+      <tr><td><strong>Accessibilité</strong></td><td>Desktop et tablette, contrastes et navigation clavier</td><td>Grille de contrôle UX</td></tr>
+      <tr><td><strong>Langues</strong></td><td>Français et arabe pour l'interface agent et les notifications</td><td>Revue des libellés et des templates</td></tr>
+      <tr><td><strong>Scalabilité</strong></td><td>Support de 2 000 à 5 000 tickets / jour</td><td>Test de montée en charge</td></tr>
+      <tr><td><strong>Sauvegarde</strong></td><td>Sauvegarde quotidienne, restauration testée</td><td>Exercice de restauration trimestriel</td></tr>
+      <tr><td><strong>Intégration</strong></td><td>API CRM, facturation, réseau ; mode dégradé si indisponible</td><td>Tests de coupure API en UAT</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:3mm">
+    <strong>Point de vigilance :</strong> une règle de gestion n'est pas un paramètre technique. Elle doit être validée par le métier, documentée et testée. Toute règle non testable est une règle floue.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">09 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 10 — MAQUETTES AGENT -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">08 · Maquettes — parcours agent</div>
+  </header>
+
+  <h2>Maquettes : rendre les règles visibles avant le code</h2>
+  <p>Ces écrans basse fidélité servent à valider les parcours, les règles de priorité et le suivi SLA avec les agents. Ils ne préjugent pas du design final.</p>
+
+  <div class="two-col wide-left" style="margin-top:3mm;margin-bottom:3mm">
+    <div class="shot medium">
+      <img src="screenshots/wireframe_file_attente.png" alt="Maquette de la file d'attente agent NovaTel" style="height:82mm">
+      <div class="shot-label"><strong>File d'attente agent</strong><span>US01 · US08 · US16</span></div>
+    </div>
+    <div class="screen-note">
+      <div class="eyebrow">Ce que l'écran doit permettre</div>
+      <ul class="clean">
+        <li><strong>Tri par SLA croissant</strong> : le ticket le plus urgent en haut.</li>
+        <li><strong>Priorité visible</strong> : P1, P2, P3 avec code couleur constant.</li>
+        <li><strong>Compteur SLA</strong> : rouge dès 80 %, orange entre 50 et 80 %.</li>
+        <li><strong>Filtres</strong> canal, catégorie, priorité, équipe et recherche.</li>
+        <li><strong>Action « Prendre »</strong> : affecte le ticket et démarre le chrono.</li>
+      </ul>
+      <div class="trace"><span class="badge must">US01</span><span class="badge must">US08</span><span class="badge must">US16</span></div>
+    </div>
+  </div>
+
+  <div class="two-col wide-left" style="margin-bottom:3mm">
+    <div class="shot medium">
+      <img src="screenshots/wireframe_fiche_ticket.png" alt="Maquette de la fiche ticket avec vision 360 NovaTel" style="height:88mm">
+      <div class="shot-label"><strong>Fiche ticket &amp; vision 360</strong><span>US04 · US05 · US09 · US10</span></div>
+    </div>
+    <div class="screen-note">
+      <div class="eyebrow">Ce que l'écran doit permettre</div>
+      <ul class="clean">
+        <li><strong>Client toujours visible</strong> : contrats, factures, réseau, historique.</li>
+        <li><strong>Timeline auditable</strong> : création, affectations, alertes, réponses.</li>
+        <li><strong>Actions contextualisées</strong> : article, réponse type, transfert, escalade.</li>
+        <li><strong>Notes internes</strong> jamais visibles du client.</li>
+        <li><strong>Conformité</strong> : loi 09-08, conservation, journal d'audit.</li>
+      </ul>
+      <div class="trace"><span class="badge must">US04</span><span class="badge must">US05</span><span class="badge must">US09</span><span class="badge must">US10</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="callout green">
+      <strong>Ce que les maquettes valident :</strong> la hiérarchie de l'information, les règles de priorité, la lisibilité du SLA et les actions disponibles à chaque étape.
+    </div>
+    <div class="callout orange">
+      <strong>Ce qu'elles ne valident pas :</strong> la performance réelle, l'ergonomie finale, l'accessibilité complète et la charge cognitive en production. Ces points relèvent des tests utilisateurs et de l'UAT.
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">10 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 11 — MAQUETTES PILOTAGE & CLIENT -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">09 · Maquettes — pilotage &amp; client</div>
+  </header>
+
+  <h2>Maquettes : du poste agent au portail client</h2>
+  <p>La création guidée réduit les erreurs de qualification ; le dashboard donne au superviseur une vision actionnable ; le portail client rend le délai et le statut visibles.</p>
+
+  <div class="three-col" style="margin-top:3mm;margin-bottom:3mm">
+    <div>
+      <div class="shot" style="margin-bottom:1.5mm">
+        <img src="screenshots/wireframe_creation.png" alt="Maquette du formulaire de création guidée" style="height:58mm;object-fit:cover;object-position:top">
+        <div class="shot-label"><strong>Création guidée</strong><span>US02 · US03 · US06</span></div>
+      </div>
+      <p class="tiny"><strong>4 étapes</strong> : client → qualification → description → récapitulatif. Priorité calculée, alerte doublon, brouillon conservé 24 h.</p>
+    </div>
+    <div>
+      <div class="shot" style="margin-bottom:1.5mm">
+        <img src="screenshots/wireframe_dashboard.png" alt="Maquette du dashboard superviseur" style="height:58mm;object-fit:cover;object-position:top">
+        <div class="shot-label"><strong>Dashboard superviseur</strong><span>US16 · US17</span></div>
+      </div>
+      <p class="tiny"><strong>6 KPI</strong> : volume, AHT, FCR, SLA, CSAT, backlog. Pareto des motifs, causes racines et actions correctives.</p>
+    </div>
+    <div>
+      <div class="shot" style="margin-bottom:1.5mm">
+        <img src="screenshots/wireframe_portail_client.png" alt="Maquette du portail client mobile" style="height:118mm;object-fit:cover;object-position:top">
+        <div class="shot-label"><strong>Portail client</strong><span>US13 · US14 · US15</span></div>
+      </div>
+      <p class="tiny"><strong>Suivi en 4 étapes</strong> : statut, délai estimé, CSAT et réouverture sous 7 jours.</p>
+    </div>
+  </div>
+
+  <div class="eyebrow">Règles UX transverses</div>
+  <div class="three-col" style="margin-bottom:2.5mm">
+    <div class="card soft"><h4>Lisibilité</h4><p class="tiny" style="margin:0">Un seul niveau de lecture par écran. Les couleurs de priorité et de SLA sont constantes sur tous les supports.</p></div>
+    <div class="card soft"><h4>Traçabilité</h4><p class="tiny" style="margin:0">Chaque action sensible laisse une trace horodatée avec auteur et avant/après. Aucune suppression physique.</p></div>
+    <div class="card soft"><h4>Autonomie</h4><p class="tiny" style="margin:0">Le système propose, l'agent décide. Toute surcharge de priorité ou réaffectation exige un motif.</p></div>
+  </div>
+
+  <div class="callout">
+    <strong>Traçabilité des maquettes :</strong> chaque écran est relié à des user stories et à des scénarios UAT. Une maquette sans critère d'acceptation est une illustration, pas un livrable de conception.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">11 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 12 — UAT -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">10 · Plan de recette UAT</div>
+  </header>
+
+  <h2>La recette vérifie le besoin métier, pas seulement le code</h2>
+  <p>La UAT est pilotée par le métier, avec l'AMOA et l'AMOE. Chaque scénario est rattaché à une user story et donne lieu à un procès-verbal signé.</p>
+
+  <div class="four-col" style="margin:3mm 0">
+    <div class="card soft"><div class="eyebrow">Objectif</div><p class="tiny" style="margin:0">Vérifier que le système répond aux besoins réels des agents, superviseurs et clients.</p></div>
+    <div class="card soft"><div class="eyebrow">Environnement</div><p class="tiny" style="margin:0">Environnement isolé, données anonymisées, 50 clients fictifs et 120 tickets.</p></div>
+    <div class="card soft"><div class="eyebrow">Participants</div><p class="tiny" style="margin:0">2 agents, 1 superviseur, 1 back-office, 1 qualité, 1 AMOA, 1 AMOE.</p></div>
+    <div class="card soft"><div class="eyebrow">Durée</div><p class="tiny" style="margin:0">2 semaines : S1 = Must, S2 = Should et non-régression.</p></div>
+  </div>
+
+  <div class="eyebrow">14 scénarios de recette</div>
+  <table class="table-compact table-zebra" style="font-size:7pt;margin-bottom:3mm">
+    <thead><tr><th style="width:9%">ID</th><th style="width:47%">Scénario et étapes clés</th><th>Résultat attendu</th><th class="center" style="width:9%">Priorité</th></tr></thead>
+    <tbody>
+      <tr><td><strong>UAT-01</strong></td><td>Email avec pièce jointe à la boîte de réclamation</td><td>Ticket créé, référence unique, accusé &lt; 5 min, pièce consultable</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-02</strong></td><td>Recherche client par téléphone puis création en agence</td><td>Fiche &lt; 2 s, ticket rattaché au bon contrat, aucun doublon</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-03</strong></td><td>Deux tickets même client / même motif à 24 h d'intervalle</td><td>Alerte doublon, fusion proposée, historique des deux conservé</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-04</strong></td><td>Coupure de l'API facturation puis ouverture de la vue 360</td><td>Blocs disponibles affichés, bandeau « donnée indisponible », ticket créable</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-05</strong></td><td>Impact élevé + urgence moyenne, puis surcharge de priorité</td><td>P1 calculée, surcharge possible avec motif, actions auditées</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-06</strong></td><td>Ticket réseau à Casablanca, puis désactivation de la règle</td><td>Routage vers la file Réseau Casablanca ; sinon file de repli</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-07</strong></td><td>Progression d'un ticket à 80 % puis 100 % du SLA</td><td>Alerte à 80 %, escalade à 100 %, calcul en heures ouvrées</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-08</strong></td><td>Ticket en « attente client » pendant 24 h</td><td>Chrono suspendu, puis reprise au retour en « en cours »</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-09</strong></td><td>Réaffectation sans motif, puis avec motif</td><td>Blocage sans motif, notification &lt; 2 min, SLA inchangé, trace</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-10</strong></td><td>Recherche « facture double », lien article, vote, obsolescence</td><td>Article &lt; 1 s, lié et versionné, vote enregistré, obsolète non liable</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-11</strong></td><td>Clôture, réponse CSAT, réouverture à J+3 puis tentative à J+8</td><td>Enquête &lt; 5 min, CSAT visible, rouvert à J+3, nouveau ticket à J+8</td><td class="center"><span class="badge should">Should</span></td></tr>
+      <tr><td><strong>UAT-12</strong></td><td>Filtre dashboard par équipe et canal, puis export</td><td>6 KPI corrects, drill-down cohérent, export conforme au périmètre</td><td class="center"><span class="badge must">Must</span></td></tr>
+      <tr><td><strong>UAT-13</strong></td><td>Pareto, tendance 13 semaines et création d'une action</td><td>Top 10 avec % cumulé, tendance, action liée avec responsable</td><td class="center"><span class="badge should">Should</span></td></tr>
+      <tr><td><strong>UAT-14</strong></td><td>Droits Agent / Superviseur / Admin et consultation du journal</td><td>Accès refusés conformes, actions sensibles journalisées, journal non modifiable</td><td class="center"><span class="badge must">Must</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <div class="eyebrow red">Gestion des anomalies</div>
+      <table class="table-compact">
+        <thead><tr><th>Sévérité</th><th>Définition</th><th>Délai</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge p1">S1</span> Bloquant</td><td>Impossible de créer ou traiter un ticket, sans contournement</td><td>Immédiat</td></tr>
+          <tr><td><span class="badge p1">S2</span> Majeur</td><td>Fonction majeure dégradée, contournement lourd</td><td>Avant production</td></tr>
+          <tr><td><span class="badge p2">S3</span> Mineur</td><td>Gêne d'usage sans impact métier</td><td>Release suivante</td></tr>
+          <tr><td><span class="badge p3">S4</span> Cosmétique</td><td>Libellé, alignement, couleur</td><td>Backlog design</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="eyebrow green">Critères de sortie</div>
+      <div class="card green">
+        <ul class="check small" style="margin:0">
+          <li>100 % des scénarios <strong>Must</strong> exécutés.</li>
+          <li>≥ 95 % de succès sur les scénarios Must.</li>
+          <li><strong>0 défaut S1 ou S2 ouvert.</strong></li>
+          <li>Défauts S1 rejoués et validés.</li>
+          <li>PV de recette signé par le métier et le sponsor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout orange" style="margin-top:2.5mm">
+    <strong>Ce que la UAT ne couvre pas :</strong> la performance et la montée en charge (tests techniques), la sécurité (audit dédié), la conformité juridique (DPO et juriste) et l'acceptation finale du client (recette métier signée).
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">12 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 13 — CONDUITE DU CHANGEMENT -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">11 · Conduite du changement</div>
+  </header>
+
+  <h2>Le projet réussit quand les agents l'utilisent avec confiance</h2>
+  <p>Trois inquiétudes doivent être traitées dès le cadrage : « on nous surveille », « c'est plus de travail », « on perd nos marges de manœuvre ». La conduite du changement est un livrable, pas une communication de fin de projet.</p>
+
+  <div class="adkar" style="margin:3mm 0">
+    <div class="adkar-step a1"><div class="letter">A</div><div class="name">Awareness</div><div class="desc">Comprendre le problème et l'urgence. Roadshow, vidéo, FAQ, témoignages. Cible : ≥ 80 % exposés.</div></div>
+    <div class="adkar-step a2"><div class="letter">D</div><div class="name">Desire</div><div class="desc">Vouloir participer. Ateliers de co-construction, 8 champions, reconnaissance. Cible : ≥ 70 % favorables.</div></div>
+    <div class="adkar-step a3"><div class="letter">K</div><div class="name">Knowledge</div><div class="desc">Savoir utiliser l'outil. Formation par rôle, guide 2 pages, tutoriels courts. Cible : ≥ 95 % formés.</div></div>
+    <div class="adkar-step a4"><div class="letter">A</div><div class="name">Ability</div><div class="desc">Agir en situation réelle. Bac à sable, coaching, double-run 2 semaines. Cible : ≥ 90 % autonomes à J+30.</div></div>
+    <div class="adkar-step a5"><div class="letter">R</div><div class="name">Reinforcement</div><div class="desc">Ancrer les pratiques. Rituel KPI hebdo, feedback, amélioration continue. Adoption stable à J+90.</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:3mm">
+    <div>
+      <div class="eyebrow">Parties prenantes</div>
+      <table class="table-compact table-zebra">
+        <thead><tr><th>Partie prenante</th><th>Attente</th><th>Stratégie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sponsor</strong></td><td>ROI, budget</td><td>Comité mensuel, arbitrages</td></tr>
+          <tr><td><strong>Direction client</strong></td><td>Processus fiable, CSAT</td><td>Copropriétaire des KPI</td></tr>
+          <tr><td><strong>Superviseurs</strong></td><td>Pilotage, équité</td><td>Key users, co-conception</td></tr>
+          <tr><td><strong>Agents</strong></td><td>Simplicité, reconnaissance</td><td>Champions, formation, écoute</td></tr>
+          <tr><td><strong>Back-office</strong></td><td>Files claires, moins d'appels</td><td>Ateliers de routage, SLA partagés</td></tr>
+          <tr><td><strong>IT / AMOE</strong></td><td>Exigences stables</td><td>Raffinement, gel de périmètre</td></tr>
+          <tr><td><strong>DPO / juridique</strong></td><td>Conformité 09-08</td><td>Revue des données, minimisation</td></tr>
+          <tr><td><strong>Clients</strong></td><td>Suivi, délai, transparence</td><td>Portail, SMS, enquête CSAT</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="eyebrow">Formation</div>
+      <table class="table-compact table-zebra" style="margin-bottom:3mm">
+        <thead><tr><th>Public</th><th class="center">Durée</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Agents</strong></td><td class="center">4 h</td><td>File, ticket, vision 360, connaissances, SLA</td></tr>
+          <tr><td><strong>Superviseurs</strong></td><td class="center">3 h</td><td>Dashboard, réaffectation, escalade, qualité</td></tr>
+          <tr><td><strong>Back-office</strong></td><td class="center">2 h</td><td>Files, traitement, clôture, pièces jointes</td></tr>
+          <tr><td><strong>Admins</strong></td><td class="center">2 h</td><td>Rôles, taxonomie, routage, audit</td></tr>
+          <tr><td><strong>Champions</strong></td><td class="center">1 h</td><td>Relais, remontée des irritants</td></tr>
+        </tbody>
+      </table>
+      <div class="eyebrow">KPI d'adoption</div>
+      <table class="table-compact">
+        <thead><tr><th>Indicateur</th><th class="center">30 j</th><th class="center">90 j</th></tr></thead>
+        <tbody>
+          <tr><td>Agents actifs / ciblés</td><td class="center">≥ 90 %</td><td class="center">≥ 95 %</td></tr>
+          <tr><td>Tickets dans l'outil</td><td class="center">≥ 80 %</td><td class="center">≥ 98 %</td></tr>
+          <tr><td>Base de connaissances</td><td class="center">≥ 50 %</td><td class="center">≥ 70 %</td></tr>
+          <tr><td>CSAT</td><td class="center">≥ 3,8</td><td class="center">≥ 4,0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="eyebrow">Résistances anticipées et réponses</div>
+  <table class="table-compact" style="font-size:7.2pt">
+    <thead><tr><th style="width:32%">Résistance</th><th>Réponse AMOA</th></tr></thead>
+    <tbody>
+      <tr><td>« C'est un outil de flicage »</td><td>Dashboard agrégé par équipe en v1, aucun classement individuel ; le SLA protège le client et l'agent.</td></tr>
+      <tr><td>« Je n'ai pas le temps de me former »</td><td>Sessions de 2 h maximum, créneaux dédoublés, tutoriels de 5 min.</td></tr>
+      <tr><td>« Mes anciens tickets vont disparaître »</td><td>Reprise de l'historique, aucun ticket supprimé, journal d'audit.</td></tr>
+      <tr><td>« Les règles ne couvrent pas mes cas »</td><td>Surcharge motivée, réaffectation, boucle de feedback vers l'AMOA.</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">13 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 14 — PLANNING & RISQUES -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">12 · Planning &amp; risques</div>
+  </header>
+
+  <h2>16 semaines, 6 jalons, un chemin critique identifié</h2>
+  <p>Le planning est volontairement macro : il sert à arbitrer les dépendances et à décider des go/no-go, pas à remplacer le suivi détaillé des squads.</p>
+
+  <table class="gantt" style="margin:3mm 0 2mm">
+    <thead>
+      <tr>
+        <th class="task">Phase</th>
+        <th class="week">S1</th><th class="week">S2</th><th class="week">S3</th><th class="week">S4</th>
+        <th class="week">S5</th><th class="week">S6</th><th class="week">S7</th><th class="week">S8</th>
+        <th class="week">S9</th><th class="week">S10</th><th class="week">S11</th><th class="week">S12</th>
+        <th class="week">S13</th><th class="week">S14</th><th class="week">S15</th><th class="week">S16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="task">Cadrage</td>
+        <td colspan="2" class="week-cell"><div class="bar cyan"></div></td>
+        <td colspan="14" class="week-cell"></td>
+      </tr>
+      <tr>
+        <td class="task">Conception</td>
+        <td colspan="2" class="week-cell"></td>
+        <td colspan="3" class="week-cell"><div class="bar"></div></td>
+        <td colspan="11" class="week-cell"></td>
+      </tr>
+      <tr>
+        <td class="task">Build MVP</td>
+        <td colspan="5" class="week-cell"></td>
+        <td colspan="4" class="week-cell"><div class="bar"></div></td>
+        <td colspan="7" class="week-cell"></td>
+      </tr>
+      <tr>
+        <td class="task">UAT</td>
+        <td colspan="9" class="week-cell"></td>
+        <td colspan="2" class="week-cell"><div class="bar orange"></div></td>
+        <td colspan="5" class="week-cell"></td>
+      </tr>
+      <tr>
+        <td class="task">Pilote</td>
+        <td colspan="11" class="week-cell"></td>
+        <td colspan="2" class="week-cell"><div class="bar green"></div></td>
+        <td colspan="3" class="week-cell"></td>
+      </tr>
+      <tr>
+        <td class="task">Généralisation</td>
+        <td colspan="13" class="week-cell"></td>
+        <td colspan="3" class="week-cell"><div class="bar gray"></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="milestones" style="margin-bottom:4mm">
+    <div class="milestone"><strong>J1 · S2</strong>Cadrage validé</div>
+    <div class="milestone"><strong>J2 · S5</strong>Conception validée</div>
+    <div class="milestone"><strong>J3 · S9</strong>MVP prêt UAT</div>
+    <div class="milestone"><strong>J4 · S11</strong>Recette signée</div>
+    <div class="milestone"><strong>J5 · S13</strong>Go / no-go</div>
+    <div class="milestone"><strong>J6 · S16</strong>Clôture</div>
+  </div>
+
+  <div class="two-col wide-left">
+    <div>
+      <div class="eyebrow red">Registre des risques</div>
+      <table class="table-compact table-zebra">
+        <thead><tr><th style="width:32%">Risque</th><th class="center">Prob.</th><th class="center">Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>R1 · Faible adoption</strong></td><td class="center">Moyenne</td><td class="center">Élevé</td><td>Co-construction, champions, formation, double-run</td></tr>
+          <tr><td><strong>R2 · API facturation instable</strong></td><td class="center">Moyenne</td><td class="center">Élevé</td><td>Contrat d'interface, mode dégradé, tests de coupure</td></tr>
+          <tr><td><strong>R3 · Qualité des données</strong></td><td class="center">Élevée</td><td class="center">Moyen</td><td>Déduplication, contrôles, règles de fusion</td></tr>
+          <tr><td><strong>R4 · Dérive du périmètre</strong></td><td class="center">Moyenne</td><td class="center">Moyen</td><td>MoSCoW, gel après J2, comité d'arbitrage</td></tr>
+          <tr><td><strong>R5 · Dépendance à un expert</strong></td><td class="center">Faible</td><td class="center">Élevé</td><td>Documentation, binôme, transfert de compétences</td></tr>
+          <tr><td><strong>R6 · Non-conformité données</strong></td><td class="center">Faible</td><td class="center">Très élevé</td><td>Revue DPO, minimisation, conservation, audit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="eyebrow orange">Matrice probabilité × impact</div>
+      <div class="matrix-wrap" style="margin-bottom:2mm">
+        <div class="m-label"></div>
+        <div class="m-label">Impact faible</div>
+        <div class="m-label">Impact moyen</div>
+        <div class="m-label">Impact élevé</div>
+
+        <div class="m-label">Prob. élevée</div>
+        <div class="matrix-cell p3">—</div>
+        <div class="matrix-cell p2">R3</div>
+        <div class="matrix-cell p1">—</div>
+
+        <div class="m-label">Prob. moyenne</div>
+        <div class="matrix-cell p3">—</div>
+        <div class="matrix-cell p2">R4</div>
+        <div class="matrix-cell p1">R1 · R2</div>
+
+        <div class="m-label">Prob. faible</div>
+        <div class="matrix-cell p3">—</div>
+        <div class="matrix-cell p3">—</div>
+        <div class="matrix-cell p2">R5 · R6</div>
+      </div>
+      <p class="tiny muted">R6 est coté « très élevé » en impact : il est traité comme critique malgré une probabilité faible.</p>
+
+      <div class="callout red">
+        <strong>Chemin critique :</strong> intégration facturation → vision 360 → recette → pilote. Tout retard sur l'API facturation décale la UAT et le go/no-go.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:3mm">
+    <strong>Hypothèses de planning :</strong> 2 squads de 4 développeurs, 1 AMOA à temps plein, 1 AMOE, sponsors disponibles et API documentées. Le pilote couvre une région et 80 agents avant généralisation.
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">14 / 15</div>
+  </footer>
+</section>
+
+<!-- ============================================================ PAGE 15 — BILAN & ANNEXES -->
+<section class="page">
+  <header class="page-header">
+    <div><strong>NovaTel</strong> · Refonte du parcours de réclamations</div>
+    <div class="right">13 · Bilan, limites &amp; annexes</div>
+  </header>
+
+  <h2>Ce que ce dossier démontre — et ce qu'il ne démontre pas</h2>
+
+  <div class="big-quote">« Un bon dossier AMOA ne prouve pas qu'on a déployé une solution. Il prouve qu'on sait cadrer un problème, arbitrer, spécifier et préparer l'adhésion. »</div>
+
+  <div class="two-col" style="margin-bottom:3mm">
+    <div>
+      <div class="eyebrow">Ce que j'ai produit</div>
+      <ul class="check small">
+        <li>Un <strong>cadrage complet</strong> : contexte, problème, périmètre, acteurs, contraintes.</li>
+        <li>Deux <strong>processus BPMN 2.0</strong> AS-IS et TO-BE, avec points de friction.</li>
+        <li>Un <strong>backlog de 18 user stories</strong> priorisé MoSCoW et estimé.</li>
+        <li><strong>10 règles de gestion</strong> et 10 exigences non fonctionnelles testables.</li>
+        <li><strong>5 maquettes</strong> reliées aux user stories et aux scénarios UAT.</li>
+        <li>Un <strong>plan de recette de 14 scénarios</strong> avec critères d'entrée et de sortie.</li>
+        <li>Un <strong>plan de conduite du changement</strong> ADKAR et un planning de 16 semaines.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow orange">Compétences AMOA démontrées</div>
+      <ul class="clean small">
+        <li><strong>Cadrer :</strong> formuler le problème, délimiter le périmètre, expliciter les hypothèses.</li>
+        <li><strong>Modéliser :</strong> décrire l'AS-IS, concevoir le TO-BE, identifier les ruptures.</li>
+        <li><strong>Spécifier :</strong> traduire les besoins en user stories, règles et critères d'acceptation.</li>
+        <li><strong>Prioriser :</strong> arbitrer en MoSCoW, construire un MVP et un planning réaliste.</li>
+        <li><strong>Recetter :</strong> définir les scénarios, les critères de sortie et la gestion des anomalies.</li>
+        <li><strong>Accompagner :</strong> anticiper les résistances, former, mesurer l'adoption.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:3mm">
+    <div class="card red">
+      <h3>Limites &amp; honnêteté</h3>
+      <ul class="cross small" style="margin-bottom:0">
+        <li>Projet <strong>non déployé</strong> : aucun résultat de production n'est revendiqué.</li>
+        <li>Chiffres de départ et cibles = <strong>hypothèses de cadrage</strong>, à confirmer par une baseline.</li>
+        <li>Pas de chiffrage budgétaire détaillé ni d'engagement contractuel.</li>
+        <li>Maquettes basse fidélité : elles valident le parcours, pas le design final.</li>
+      </ul>
+    </div>
+    <div class="card cyan">
+      <h3>Si le projet continuait</h3>
+      <div class="stat-line"><span class="k"><strong>0–30 j</strong> · Baseline &amp; cadrage fin</span><span class="v">Mesurer</span></div>
+      <div class="stat-line"><span class="k"><strong>30–60 j</strong> · Build MVP &amp; UAT</span><span class="v">Construire</span></div>
+      <div class="stat-line"><span class="k"><strong>60–90 j</strong> · Pilote &amp; adoption</span><span class="v">Déployer</span></div>
+      <div class="stat-line"><span class="k"><strong>90 j+</strong> · Généralisation &amp; amélioration</span><span class="v">Ancrer</span></div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Annexes et artefacts</div>
+  <table class="table-compact annex-table" style="margin-bottom:3mm">
+    <thead><tr><th style="width:30%">Artefact</th><th>Contenu</th><th style="width:32%">Lien</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BPMN AS-IS / TO-BE</strong></td><td>Processus modélisés, lanes, flux, points de friction</td><td><a href="bpmn/as_is.bpmn">as_is.bpmn</a> · <a href="bpmn/to_be.bpmn">to_be.bpmn</a></td></tr>
+      <tr><td><strong>Diagrammes</strong></td><td>Exports SVG pour le dossier et les slides</td><td><a href="bpmn/exports/as_is.svg">as_is.svg</a> · <a href="bpmn/exports/to_be.svg">to_be.svg</a></td></tr>
+      <tr><td><strong>Backlog</strong></td><td>18 user stories, MoSCoW, points, critères</td><td><a href="data/backlog.csv">backlog.csv</a></td></tr>
+      <tr><td><strong>Recette</strong></td><td>14 scénarios UAT et résultats attendus</td><td><a href="data/uat.csv">uat.csv</a></td></tr>
+      <tr><td><strong>KPI</strong></td><td>Baseline, cibles, formules et fréquences</td><td><a href="data/kpi.csv">kpi.csv</a></td></tr>
+      <tr><td><strong>Maquettes</strong></td><td>5 écrans HTML + galerie</td><td><a href="wireframes/index.html">wireframes/index.html</a></td></tr>
+      <tr><td><strong>Visualiseur BPMN</strong></td><td>Lecture interactive des fichiers BPMN</td><td><a href="bpmn/viewer.html">bpmn/viewer.html</a></td></tr>
+      <tr><td><strong>Dossier PDF</strong></td><td>Version imprimable de ce document</td><td><a href="portfolio_amoa_novatel.pdf">portfolio_amoa_novatel.pdf</a></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="card navy" style="padding-bottom:5.5mm">
+      <div class="eyebrow" style="color:#9fd8ff">Contact</div>
+      <p style="margin:0 0 1.5mm;color:#fff;font-size:9pt"><strong style="color:#fff">Zakaria Ezzaami</strong></p>
+      <p class="small" style="color:#cfe6f7;margin:0">Élève ingénieur INPT — Innovation &amp; AMOA<br>
+      <a href="mailto:zakariaezzaami337@gmail.com" style="color:#9fd8ff">zakariaezzaami337@gmail.com</a><br>
+      <a href="https://github.com/ezzaamizilla" style="color:#9fd8ff">github.com/ezzaamizilla</a> · <a href="https://www.linkedin.com/in/zakaria-ezzaami" style="color:#9fd8ff">LinkedIn</a></p>
+      <div style="height:4mm"></div>
+    </div>
+    <div class="card soft">
+      <h3>Reproductibilité</h3>
+      <p class="small" style="margin-bottom:1.5mm">Le dossier est généré à partir de sources versionnées : HTML/CSS, scripts Python pour les BPMN, captures Edge headless et CSV de données. Les scripts sont fournis dans le dépôt.</p>
+      <p class="tiny muted" style="margin:0">Cas d'étude académique — NovaTel est une entreprise fictive. Toute ressemblance avec un opérateur réel serait fortuite.</p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div class="fictif">Cas d'étude académique — contexte fictif · chiffres hypothétiques</div>
+    <div class="page-number">15 / 15</div>
+  </footer>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="340" viewBox="0 0 780 340" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c677d"/>
+  </marker>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0b2545" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="780" height="340" fill="#ffffff"/>
+
+<rect x="20" y="10" width="165" height="28" rx="6" fill="#0b2545"/>
+<text x="102.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Client</text>
+<rect x="20" y="40" width="165" height="282" rx="8" fill="#f4f9ff" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="205" y="10" width="165" height="28" rx="6" fill="#1d4e89"/>
+<text x="287.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Agent</text>
+<rect x="205" y="40" width="165" height="282" rx="8" fill="#f7faff" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="390" y="10" width="165" height="28" rx="6" fill="#b5651d"/>
+<text x="472.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Back-office</text>
+<rect x="390" y="40" width="165" height="282" rx="8" fill="#fff9f3" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="575" y="10" width="165" height="28" rx="6" fill="#5c677d"/>
+<text x="657.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Reporting</text>
+<rect x="575" y="40" width="165" height="282" rx="8" fill="#f7f9fb" stroke="#d9e2ec" stroke-width="1"/>
+<circle cx="102.5" cy="80.0" r="15" fill="#2a9d8f" stroke="#ffffff" stroke-width="2" filter="url(#shadow)"/>
+<text x="79.5" y="83.5" text-anchor="end" font-size="9.5" fill="#5c677d">Début</text>
+<rect x="40.0" y="116" width="125" height="44" rx="8" fill="#e6f6ff" stroke="#00a6fb" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="102.5" y="135.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Déposer la</text>
+<text x="102.5" y="148.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">réclamation</text>
+<rect x="225.0" y="58" width="125" height="44" rx="8" fill="#ffffff" stroke="#1d4e89" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="287.5" y="77.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Identifier</text>
+<text x="287.5" y="90.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">le client</text>
+<rect x="225.0" y="116" width="125" height="44" rx="8" fill="#ffffff" stroke="#1d4e89" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="287.5" y="135.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Chercher dans</text>
+<text x="287.5" y="148.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">les outils</text>
+<rect x="225.0" y="174" width="125" height="44" rx="8" fill="#ffffff" stroke="#1d4e89" stroke-width="1.4" stroke-dasharray="5 4" filter="url(#shadow)"/>
+<text x="287.5" y="193.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Créer un ticket</text>
+<text x="287.5" y="206.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">(parfois)</text>
+<rect x="225.0" y="232" width="125" height="44" rx="8" fill="#ffffff" stroke="#1d4e89" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="287.5" y="251.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Transférer au</text>
+<text x="287.5" y="264.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">back-office</text>
+<rect x="410.0" y="58" width="125" height="44" rx="8" fill="#fff1e4" stroke="#f4a261" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="472.5" y="84.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Investiguer</text>
+<rect x="410.0" y="116" width="125" height="44" rx="8" fill="#fff1e4" stroke="#f4a261" stroke-width="1.4" stroke-dasharray="5 4" filter="url(#shadow)"/>
+<text x="472.5" y="135.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Répondre</text>
+<text x="472.5" y="148.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">(parfois)</text>
+<rect x="410.0" y="174" width="125" height="44" rx="8" fill="#fff1e4" stroke="#f4a261" stroke-width="1.4" stroke-dasharray="5 4" filter="url(#shadow)"/>
+<text x="472.5" y="193.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Clôturer</text>
+<text x="472.5" y="206.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">(parfois)</text>
+<rect x="595.0" y="58" width="125" height="44" rx="8" fill="#eef2f7" stroke="#5c677d" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="657.5" y="77.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Extraire les</text>
+<text x="657.5" y="90.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">données</text>
+<rect x="595.0" y="116" width="125" height="44" rx="8" fill="#eef2f7" stroke="#5c677d" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="657.5" y="135.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">Consolider</text>
+<text x="657.5" y="148.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#14213d">sous Excel</text>
+<circle cx="657.5" cy="196.0" r="15" fill="#d1495b" stroke="#ffffff" stroke-width="2" filter="url(#shadow)"/>
+<text x="657.5" y="224.0" text-anchor="middle" font-size="9.5" fill="#5c677d">Traitée</text>
+<text x="657.5" y="235.0" text-anchor="middle" font-size="9.5" fill="#5c677d">ou perdue</text>
+<polyline points="102.5,95 102.5,116" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,140 185,140 185,80 225,80" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287.5,102 287.5,116" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287.5,160 287.5,174" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287.5,218 287.5,232" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="350,254 370,254 370,80 410,80" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="472.5,102 472.5,116" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="472.5,160 472.5,174" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="535,196 555,196 555,80 595,80" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="657.5,102 657.5,116" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="720,138 735,138 735,196 692.5,196" fill="none" stroke="#5c677d" stroke-width="1.5" marker-end="url(#arrow)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344.0" cy="110" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="344.0" y="113.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="344.0" cy="168" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="344.0" y="171.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="344.0" cy="226" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="344.0" y="229.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="529.0" cy="110" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="529.0" y="113.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="529.0" cy="168" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="529.0" y="171.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="714.0" cy="110" r="8" fill="#d1495b" stroke="#ffffff" stroke-width="1.5"/><text x="714.0" y="113.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">!</text>
+<circle cx="34" cy="316" r="7" fill="#d1495b"/><text x="34" y="319.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">!</text><text x="47" y="320" font-size="8.5" fill="#5c677d">Point de friction identifié</text><text x="20" y="333" font-size="8.5" fill="#8a99ad">AS-IS · 4 canaux, outils séparés, aucun pilotage unifié — cas d'étude fictif</text>
+</svg>

@@ -1,0 +1,15 @@
+id,scenario,expected_result,priority,user_stories,status
+UAT-01,Envoyer un email avec une pièce jointe à la boîte de réclamation,"Ticket créé, référence unique, accusé de réception < 5 min, pièce jointe consultable",Must,US01,À exécuter
+UAT-02,Rechercher un client par téléphone puis créer un ticket en agence,"Fiche trouvée < 2 s, ticket rattaché au bon contrat, aucun doublon",Must,US02;US03,À exécuter
+UAT-03,Créer deux tickets même client et même motif à 24 h d'intervalle,"Alerte doublon, fusion proposée, ticket principal conservé, historique des deux",Must,US03,À exécuter
+UAT-04,Couper l'API facturation puis ouvrir la vue 360,"Blocs disponibles affichés, bandeau donnée indisponible, ticket créable",Must,US04,À exécuter
+UAT-05,Saisir impact élevé et urgence moyenne puis forcer la priorité,"P1 calculée, surcharge possible avec motif, actions auditées",Must,US06,À exécuter
+UAT-06,Créer un ticket réseau à Casablanca puis désactiver la règle de routage,"Routage vers la file Réseau Casablanca, sinon file de repli supervisée",Must,US07,À exécuter
+UAT-07,Faire progresser un ticket jusqu'à 80 % puis 100 % du SLA,"Alerte à 80 %, escalade au superviseur à 100 %, calcul en heures ouvrées",Must,US08,À exécuter
+UAT-08,Passer un ticket en attente client pendant 24 h,"Chrono suspendu, puis reprise au retour en en cours",Must,US08,À exécuter
+UAT-09,Réaffecter un ticket sans motif puis avec motif,"Blocage sans motif, notification < 2 min, SLA inchangé, trace dans la timeline",Must,US09,À exécuter
+UAT-10,Rechercher facture double lier l'article voter puis rendre l'article obsolète,"Article trouvé < 1 s, lié et versionné, vote enregistré, article obsolète non liable",Must,US10;US11,À exécuter
+UAT-11,Clôturer un ticket répondre à la CSAT rouvrir à J+3 puis tenter à J+8,"Enquête < 5 min, CSAT visible, ticket rouvert à J+3, nouveau ticket à J+8",Should,US14;US15,À exécuter
+UAT-12,Filtrer le dashboard par équipe et canal puis exporter,"6 KPI corrects, drill-down cohérent, export conforme au périmètre affiché",Must,US16,À exécuter
+UAT-13,Ouvrir le Pareto consulter la tendance et créer une action corrective,"Top 10 avec pourcentage cumulé, tendance 13 semaines, action liée avec responsable",Should,US17,À exécuter
+UAT-14,Tester les droits Agent Superviseur Admin et consulter le journal,"Accès refusés conformes, actions sensibles journalisées avec avant/après, journal non modifiable",Must,US18,À exécuter

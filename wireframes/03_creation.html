@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Nouvelle réclamation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">NovaTel</div>
+          <div class="brand-sub">Service client</div>
+        </div>
+      </div>
+      <div class="nav-label">Pilotage</div>
+      <a class="nav-item" href="04_dashboard.html"><span class="nav-icon">▦</span> Tableau de bord</a>
+      <a class="nav-item active" href="01_file_attente.html"><span class="nav-icon">☰</span> Réclamations</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◷</span> Mes tickets</a>
+      <div class="nav-label">Support</div>
+      <a class="nav-item" href="#"><span class="nav-icon">▤</span> Base de connaissances</a>
+      <a class="nav-item" href="#"><span class="nav-icon">◔</span> Reporting</a>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙</span> Administration</a>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name">S. Amrani</div>
+            <div class="user-role">Agent · Équipe Facturation</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Réclamations / <a href="01_file_attente.html">File d'attente</a> / <strong>Nouvelle réclamation</strong></div>
+        <div class="topbar-search">
+          <span>⌕</span>
+          <input type="text" placeholder="Rechercher un ticket, un client, un contrat…">
+        </div>
+        <button class="icon-btn" title="Notifications">♟<span class="dot"></span></button>
+        <div class="topbar-user">
+          <div class="avatar">SA</div>
+          <div>
+            <div class="user-name" style="color:var(--ink)">S. Amrani</div>
+            <div class="user-role">Agent</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Nouvelle réclamation</h1>
+            <p class="page-sub">Étape 2 sur 4 — Qualification du besoin</p>
+          </div>
+          <div class="actions">
+            <button class="btn">Annuler</button>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <div class="step done"><span class="num">✓</span> Client</div>
+          <div class="step-line"></div>
+          <div class="step active"><span class="num">2</span> Qualification</div>
+          <div class="step-line"></div>
+          <div class="step"><span class="num">3</span> Description</div>
+          <div class="step-line"></div>
+          <div class="step"><span class="num">4</span> Récapitulatif</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:16px; align-items:start">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Informations de la réclamation</h2>
+                <p class="card-sub">Les champs marqués d'un * sont obligatoires.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label>Client <span class="req">*</span></label>
+                  <div style="display:flex; gap:8px">
+                    <input type="text" value="Karim Idrissi · FT-8821" readonly style="flex:1; background:#f8fafc">
+                    <button class="btn btn-sm" onclick="showToast('Recherche client ouverte')">Changer</button>
+                  </div>
+                  <span class="hint">Client identifié par téléphone · Premium · 7 ans d'ancienneté</span>
+                </div>
+
+                <div class="form-field">
+                  <label>Canal <span class="req">*</span></label>
+                  <select>
+                    <option>Téléphone</option>
+                    <option>Email</option>
+                    <option>Agence</option>
+                    <option>Réseaux sociaux</option>
+                    <option>Formulaire web</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Date de réception <span class="req">*</span></label>
+                  <input type="text" value="28/11/2026 · 10:02" readonly style="background:#f8fafc">
+                </div>
+
+                <div class="form-field">
+                  <label>Catégorie niveau 1 <span class="req">*</span></label>
+                  <select>
+                    <option>Facturation</option>
+                    <option>Réseau</option>
+                    <option>Équipement</option>
+                    <option>Service client</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Catégorie niveau 2 <span class="req">*</span></label>
+                  <select>
+                    <option>Facture erronée</option>
+                    <option>Facture non reçue</option>
+                    <option>Remboursement</option>
+                    <option>Prélèvement</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label>Catégorie niveau 3 <span class="req">*</span></label>
+                  <select>
+                    <option>Double prélèvement</option>
+                    <option>Montant incorrect</option>
+                    <option>Date incorrecte</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label>Impact client <span class="req">*</span></label>
+                  <div class="radio-row">
+                    <label class="radio-pill"><input type="radio" name="impact"> Faible</label>
+                    <label class="radio-pill"><input type="radio" name="impact"> Moyen</label>
+                    <label class="radio-pill"><input type="radio" name="impact" checked> Élevé</label>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label>Urgence <span class="req">*</span></label>
+                  <div class="radio-row">
+                    <label class="radio-pill"><input type="radio" name="urgence"> Faible</label>
+                    <label class="radio-pill"><input type="radio" name="urgence" checked> Moyenne</label>
+                    <label class="radio-pill"><input type="radio" name="urgence"> Élevée</label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <div class="priority-box">
+                    <div class="p">P1</div>
+                    <div class="txt"><strong>Priorité calculée : critique</strong><br>Impact élevé (3) × urgence moyenne (2) = 6 → P1. SLA facturation : 72 h.</div>
+                    <label class="radio-pill" style="margin-left:auto; background:#fff"><input type="checkbox"> Forcer la priorité</label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label>Description de la réclamation <span class="req">*</span></label>
+                  <textarea placeholder="Décrire les faits, les dates, les montants et les pièces fournies…">Le client a été prélevé deux fois de 249 DH les 25 et 26 novembre 2026. Il demande le remboursement du doublon et une confirmation écrite.</textarea>
+                  <span class="hint">Minimum 30 caractères · 218 / 2 000</span>
+                </div>
+
+                <div class="form-field full">
+                  <label>Pièces jointes</label>
+                  <div style="border:1.5px dashed #c9d6e5; border-radius:9px; padding:16px; text-align:center; background:#fbfdff">
+                    <div style="font-size:22px; color:var(--muted)">⇧</div>
+                    <div style="font-size:12px; font-weight:600; margin-top:4px">Glisser-déposer ou cliquer pour ajouter</div>
+                    <div class="hint">PDF, JPG, PNG · 10 Mo max · 5 fichiers max</div>
+                  </div>
+                  <div class="attachment" style="margin-top:8px">▤ facture_novembre_2026.pdf · 1,2 Mo <span style="margin-left:auto; color:var(--red)">✕</span></div>
+                </div>
+
+                <div class="form-field full">
+                  <div class="dup-warning">
+                    <div style="font-size:18px">⚠</div>
+                    <div>
+                      <strong>Doublon potentiel détecté</strong>
+                      Un ticket similaire existe pour ce client : <strong>R-1033 · Facture double — octobre 2026</strong>. Vérifiez s'il s'agit du même sujet avant de créer un nouveau ticket.
+                      <div style="margin-top:6px"><button class="btn btn-sm" onclick="showToast('Ticket R-1033 ouvert dans un nouvel onglet')">Consulter R-1033</button></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label style="display:flex; gap:8px; align-items:flex-start; font-weight:400; font-size:11.5px">
+                    <input type="checkbox" checked style="margin-top:2px">
+                    <span>Le client a été informé du traitement de ses données personnelles conformément à la loi 09-08 et à la politique de confidentialité NovaTel. <span class="req">*</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" onclick="showToast('Brouillon enregistré')">Enregistrer le brouillon</button>
+                <div style="display:flex; gap:8px">
+                  <button class="btn">← Retour</button>
+                  <button class="btn btn-primary" onclick="showToast('Réclamation créée — référence R-1043')">Créer la réclamation →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <div class="panel-head"><h3>Récapitulatif</h3></div>
+              <div class="panel-body">
+                <div class="kv"><span>Client</span><span>K. Idrissi</span></div>
+                <div class="kv"><span>Contrat</span><span>FT-8821</span></div>
+                <div class="kv"><span>Canal</span><span>Téléphone</span></div>
+                <div class="kv"><span>Catégorie</span><span>Facturation</span></div>
+                <div class="kv"><span>Sous-catégorie</span><span>Double prélèvement</span></div>
+                <div class="kv"><span>Priorité</span><span><span class="badge badge-p1">P1</span></span></div>
+                <div class="kv"><span>SLA cible</span><span>72 h</span></div>
+                <div class="kv"><span>Équipe</span><span>Facturation</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Règles appliquées</h3></div>
+              <div class="panel-body" style="font-size:11.5px; color:#33415c">
+                <p style="margin:0 0 8px"><strong>R1 · Priorité</strong><br>Impact × urgence = 6 → P1.</p>
+                <p style="margin:0 0 8px"><strong>R2 · Doublon</strong><br>Ticket similaire sous 48 h → vérification obligatoire.</p>
+                <p style="margin:0 0 8px"><strong>R6 · SLA</strong><br>Facturation : 72 h ouvrées.</p>
+                <p style="margin:0"><strong>R8 · Notification</strong><br>Le client sera notifié à chaque changement de statut.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Aide à la saisie</h3></div>
+              <div class="panel-body">
+                <div class="action-list">
+                  <button class="action-btn" onclick="showToast('Article « Facture double » ouvert')"><span class="ico">▤</span> Procédure facture double</button>
+                  <button class="action-btn" onclick="showToast('Réponse type insérée')"><span class="ico">✎</span> Réponse type remboursement</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

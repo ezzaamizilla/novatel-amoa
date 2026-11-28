@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Visualiseur BPMN</title>
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/bpmn-js.css">
+  <style>
+    :root { --navy:#0b2545; --blue:#1d4e89; --cyan:#00a6fb; --line:#d9e2ec; --bg:#f4f7fb; --muted:#5c677d; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:#14213d; }
+    header { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:18px 24px; display:flex; align-items:center; gap:18px; }
+    header h1 { margin:0; font-size:18px; }
+    header p { margin:0; font-size:12px; color:#cfe6f7; }
+    .tabs { margin-left:auto; display:flex; gap:8px; }
+    .tab { border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; padding:8px 14px; border-radius:8px; font-size:12px; cursor:pointer; }
+    .tab.active { background:#fff; color:var(--navy); font-weight:700; }
+    #canvas { height:calc(100vh - 78px); background:#fff; }
+    .hint { position:absolute; left:20px; bottom:16px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 11px; font-size:11px; color:var(--muted); box-shadow:0 4px 14px rgba(11,37,69,.08); }
+    .error { padding:24px; color:#a83243; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NovaTel — Visualiseur BPMN</h1>
+      <p>AS-IS / TO-BE · cas d'étude académique — contexte fictif</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-file="as_is.bpmn">AS-IS</button>
+      <button class="tab" data-file="to_be.bpmn">TO-BE</button>
+    </div>
+  </header>
+  <div id="canvas"></div>
+  <div class="hint">Molette = zoom · glisser = déplacer · cliquez sur un élément pour le sélectionner</div>
+  <script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-viewer.development.js"></script>
+  <script>
+    const viewer = new BpmnJS({ container: '#canvas' });
+    const tabs = document.querySelectorAll('.tab');
+
+    async function load(file) {
+      try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error('Fichier introuvable : ' + file);
+        const xml = await response.text();
+        await viewer.importXML(xml);
+        viewer.get('canvas').zoom('fit-viewport');
+      } catch (error) {
+        document.getElementById('canvas').innerHTML = '<div class="error">Impossible de charger le BPMN. Ouvrez cette page via un serveur local (par exemple <code>python -m http.server</code>) et vérifiez votre connexion pour le CDN bpmn-js.<br><br>' + error.message + '</div>';
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        load(tab.dataset.file);
+      });
+    });
+
+    load('as_is.bpmn');
+  </script>
+</body>
+</html>

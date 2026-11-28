@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTel — Maquettes AMOA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .gallery-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff; border-radius: 20px; padding: 34px 36px; margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    .gallery-hero::after {
+      content: ""; position: absolute; right: -60px; top: -80px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(0, 166, 251, 0.22);
+    }
+    .gallery-hero .eyebrow { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #9fd8ff; font-weight: 700; }
+    .gallery-hero h1 { margin: 8px 0 8px; font-size: 30px; letter-spacing: -.03em; }
+    .gallery-hero p { margin: 0; max-width: 700px; color: #d7e9f8; font-size: 13px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .shot-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .15s ease; }
+    .shot-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .shot-preview { height: 150px; background: #eef4fa; padding: 14px; position: relative; overflow: hidden; }
+    .mini-bar { height: 7px; border-radius: 4px; background: #cddceb; margin-bottom: 6px; }
+    .mini-bar.w60 { width: 60%; } .mini-bar.w40 { width: 40%; } .mini-bar.w80 { width: 80%; }
+    .mini-card { background: #fff; border: 1px solid #dbe6f1; border-radius: 6px; padding: 8px; margin-top: 8px; }
+    .mini-row { display: flex; gap: 5px; margin-bottom: 5px; }
+    .mini-dot { width: 18px; height: 18px; border-radius: 50%; background: #dbe6f1; }
+    .mini-line { height: 5px; border-radius: 3px; background: #e4edf6; flex: 1; }
+    .mini-chart { display: flex; align-items: flex-end; gap: 5px; height: 62px; margin-top: 10px; }
+    .mini-chart span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #4cc9f0, #1d4e89); }
+    .shot-body { padding: 15px 17px 17px; }
+    .shot-kicker { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--cyan); font-weight: 800; }
+    .shot-body h3 { margin: 4px 0 4px; font-size: 15px; color: var(--navy); }
+    .shot-body p { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .shot-link { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--blue); }
+    .shot-link:hover { text-decoration: none; color: var(--cyan); }
+    .note-banner { margin-top: 22px; padding: 14px 18px; border-radius: 12px; background: #fff8ef; border: 1px solid #f6d7b8; font-size: 11.5px; color: #7a4a1c; }
+    @media (max-width: 1000px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 700px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-hero { padding: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="content" style="max-width: 1280px; padding-top: 34px">
+    <div class="gallery-hero">
+      <div class="eyebrow">NovaTel · Cas d'étude AMOA · Contexte fictif</div>
+      <h1>Maquettes du parcours de réclamation</h1>
+      <p>Cinq écrans basse fidélité pour valider les parcours, les règles de priorité, le suivi SLA et l'expérience client. Les données sont fictives.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <a class="shot-card" href="01_file_attente.html">
+        <div class="shot-preview">
+          <div class="mini-bar w40"></div>
+          <div class="mini-row"><div class="mini-dot"></div><div class="mini-line"></div></div>
+          <div class="mini-card">
+            <div class="mini-bar w80"></div>
+            <div class="mini-bar w60"></div>
+            <div class="mini-bar w80"></div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-bar w60"></div>
+            <div class="mini-bar w80"></div>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="shot-kicker">Écran 01</div>
+          <h3>File d'attente agent</h3>
+          <p>Vue unifiée des tickets, filtres, priorité et compte à rebours SLA.</p>
+          <span class="shot-link">Ouvrir la maquette →</span>
+        </div>
+      </a>
+
+      <a class="shot-card" href="02_fiche_ticket.html">
+        <div class="shot-preview">
+          <div class="mini-row"><div class="mini-dot"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+          <div class="mini-card" style="display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:6px">
+            <div><div class="mini-bar w80"></div><div class="mini-bar w60"></div><div class="mini-bar w80"></div></div>
+            <div><div class="mini-bar w60"></div><div class="mini-bar w80"></div><div class="mini-bar w40"></div><div class="mini-bar w80"></div></div>
+            <div><div class="mini-bar w60"></div><div class="mini-bar w80"></div></div>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="shot-kicker">Écran 02</div>
+          <h3>Fiche ticket & vision 360</h3>
+          <p>Client, contrats, factures, réseau, historique et timeline auditable.</p>
+          <span class="shot-link">Ouvrir la maquette →</span>
+        </div>
+      </a>
+
+      <a class="shot-card" href="03_creation.html">
+        <div class="shot-preview">
+          <div class="mini-bar w60"></div>
+          <div class="mini-card">
+            <div class="mini-bar w40"></div>
+            <div class="mini-row"><div class="mini-line"></div><div class="mini-line"></div></div>
+            <div class="mini-row"><div class="mini-line"></div><div class="mini-line"></div></div>
+            <div class="mini-bar w80"></div>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="shot-kicker">Écran 03</div>
+          <h3>Création guidée</h3>
+          <p>Formulaire en 4 étapes, taxonomie, priorité calculée et alerte doublon.</p>
+          <span class="shot-link">Ouvrir la maquette →</span>
+        </div>
+      </a>
+
+      <a class="shot-card" href="04_dashboard.html">
+        <div class="shot-preview">
+          <div class="mini-row">
+            <div class="mini-card" style="flex:1"><div class="mini-bar w60"></div><div class="mini-bar w40"></div></div>
+            <div class="mini-card" style="flex:1"><div class="mini-bar w60"></div><div class="mini-bar w40"></div></div>
+            <div class="mini-card" style="flex:1"><div class="mini-bar w60"></div><div class="mini-bar w40"></div></div>
+          </div>
+          <div class="mini-chart">
+            <span style="height:40%"></span><span style="height:55%"></span><span style="height:35%"></span><span style="height:70%"></span><span style="height:60%"></span><span style="height:85%"></span><span style="height:75%"></span>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="shot-kicker">Écran 04</div>
+          <h3>Dashboard superviseur</h3>
+          <p>6 KPI, Pareto des motifs, backlog et actions correctives.</p>
+          <span class="shot-link">Ouvrir la maquette →</span>
+        </div>
+      </a>
+
+      <a class="shot-card" href="05_portail_client.html">
+        <div class="shot-preview" style="display:grid; place-items:center">
+          <div style="width:92px; height:140px; border-radius:14px; background:#fff; border:5px solid #0b2545; padding:7px">
+            <div style="height:7px; border-radius:4px; background:#0b2545; margin-bottom:6px"></div>
+            <div style="height:26px; border-radius:5px; background:linear-gradient(135deg,#0b2545,#1d4e89)"></div>
+            <div class="mini-bar w80" style="margin-top:7px"></div>
+            <div class="mini-bar w60"></div>
+            <div class="mini-bar w80"></div>
+            <div class="mini-bar w40"></div>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="shot-kicker">Écran 05</div>
+          <h3>Portail client mobile</h3>
+          <p>Suivi en 4 étapes, délai estimé, CSAT et réouverture sous 7 jours.</p>
+          <span class="shot-link">Ouvrir la maquette →</span>
+        </div>
+      </a>
+
+      <div class="shot-card" style="display:flex; align-items:center; justify-content:center; padding:24px; background:#fbfdff; border-style:dashed">
+        <div style="text-align:center">
+          <div style="font-size:26px; color:var(--muted)">▤</div>
+          <h3 style="margin:8px 0 4px; font-size:14px; color:var(--navy)">Données & règles</h3>
+          <p style="margin:0 0 12px; font-size:11.5px; color:var(--muted)">Backlog, scénarios UAT et KPI au format CSV.</p>
+          <a class="btn btn-sm" href="../data/backlog.csv">Ouvrir le backlog</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-banner">
+      <strong>Rappel :</strong> ces maquettes illustrent un cas d'étude académique. Aucune donnée client réelle n'est utilisée. Les chiffres sont des hypothèses de travail et des cibles, pas des résultats de production.
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
